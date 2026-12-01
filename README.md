@@ -6,7 +6,7 @@
 >
 > | 任务 | 时间 | 状态 |
 > |---|---|---|
-> | 新闻收集 → 翻译 → 分类 → 配图 → 分析 → 构建 | 每天 09:00（UTC+8） | ✅ 自动运行（Windows 任务计划 `NewsMagazineDailyUpdate`） |
+> | 新闻收集 → 翻译 → 分类 → 配图 → 分析 → 构建 | 每天 09:00（UTC+8） | ✅ 自动运行（Windows 任务计划 `NewsDailyPipeline`） |
 > | 推送到 GitHub Pages | 构建完成后 | ✅ 自动推送 |
 >
 > 任务看板：https://github.com/users/craeatZeven/projects/1
@@ -23,19 +23,28 @@
 
 ## 自动更新
 
-本地管线每天 09:00（UTC+8）运行：
+Windows 任务计划 `NewsDailyPipeline` 每天 09:00（UTC+8）运行：
 
 ```
-收集 → 翻译 → 分类 → 配图 → 分析 → 行情 → 构建 → 推送到 GitHub Pages
+wscript.exe D:\dsh\run-hidden.vbs D:\Library\News\run_daily.cmd
 ```
+
+管线：收集 → 翻译 → 分类 → 配图 → 分析 → 行情 → 构建 → 校验 → 同步本仓库并推送 GitHub Pages。校验不通过时跳过发布，保留上一个好版本。
 
 来源包括：人民日报、参考消息、新闻联播、央视、澎湃、财新、财联社、第一财经、南方周末、观察者网、BBC、卫报、纽约时报、路透、美联社、联合早报等 60+ 源。
 
 ## 本地运行
 
+管线源码和入口都在上游目录 `D:\Library\News`（本仓库只放构建产物）：
+
 ```bat
-cd scripts
-update_site.bat
+D:\Library\News\run_daily.cmd
 ```
 
-构建产物在 `output/新闻可视化/`，推送后 GitHub Pages 自动生效。
+只做发布、不重跑采集与构建：
+
+```bat
+D:\Library\News\publish_site.cmd
+```
+
+`publish_site.cmd` 把 `D:\Library\News\output\` 里的 `index.html`、`weekly.html`、`README.md`、`来源.md`、`assets/`、`data/news.json`、`audio/` 同步到本仓库，然后 `git add -A` + commit + push，GitHub Pages 随即生效。
