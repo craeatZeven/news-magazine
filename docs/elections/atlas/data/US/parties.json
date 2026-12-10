@@ -1,0 +1,11 @@
+[
+  { "id": "US_DEM", "code": "D", "name_zh": "民主党", "name_en": "Democratic Party", "family": "center_left", "color": "#2563eb", "active_from": 1828, "active_to": null },
+  { "id": "US_GOP", "code": "R", "name_zh": "共和党", "name_en": "Republican Party", "family": "conservative", "color": "#dc2626", "active_from": 1854, "active_to": null },
+  { "id": "US_DR", "code": "DR", "name_zh": "民主共和党", "name_en": "Democratic-Republican Party", "family": "agrarian_liberal", "color": "#0d9488", "active_from": 1792, "active_to": 1828 },
+  { "id": "US_FED", "code": "F", "name_zh": "联邦党", "name_en": "Federalist Party", "family": "conservative", "color": "#d97706", "active_from": 1791, "active_to": 1824 },
+  { "id": "US_NR", "code": "NR", "name_zh": "反杰克逊/国民共和党", "name_en": "Anti-Jacksonian / National Republican", "family": "liberal_conservative", "color": "#ea580c", "active_from": 1825, "active_to": 1834 },
+  { "id": "US_IND_D", "code": "ID", "name_zh": "独立派（入民主党团）", "name_en": "Independent (Caucusing w/ Dem)", "family": "independent_left", "color": "#60a5fa", "active_from": 1990, "active_to": null },
+  { "id": "US_OTHER", "code": "O", "name_zh": "第三党/独立派", "name_en": "Third Party / Independent", "family": "other", "color": "#94a3b8", "active_from": 1789, "active_to": null },
+  { "id": "US_VACANT", "code": "V", "name_zh": "空缺", "name_en": "Vacant at Opening", "family": "vacant", "color": "#cbd5e1", "active_from": 1789, "active_to": null },
+  { "id": "US_PENDING", "code": "P", "name_zh": "待决选", "name_en": "Pending Runoff", "family": "pending", "color": "#f59e0b", "active_from": 1789, "active_to": null }
+]

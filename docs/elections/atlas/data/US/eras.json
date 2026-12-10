@@ -1,0 +1,93 @@
+[
+  {
+    "id": "ps1",
+    "order": 1,
+    "name": "第一政党体系",
+    "span": "1792–1824",
+    "start": 1792,
+    "end": 1824,
+    "cleavage": "联邦党（东北金融商业与强联邦）vs 民主共和党（南方种植园与州权农业）",
+    "anchors": ["汉密尔顿", "杰斐逊", "1800 和平交权"],
+    "consensus_status": "consensus",
+    "consensus_note": "学界共识",
+    "source_ids": ["ucsb_app_midterm", "senate_hist_divisions"]
+  },
+  {
+    "id": "ps2",
+    "order": 2,
+    "name": "第二政党体系",
+    "span": "1828–1854",
+    "start": 1828,
+    "end": 1854,
+    "cleavage": "杰克逊民主党（白人男性普选、反中央银行）vs 辉格党（商业基建与温和联邦）",
+    "anchors": ["安德鲁·杰克逊", "亨利·克莱", "奴隶制西扩撕裂"],
+    "consensus_status": "consensus",
+    "consensus_note": "学界共识",
+    "source_ids": ["ucsb_app_midterm", "senate_hist_divisions"]
+  },
+  {
+    "id": "ps3",
+    "order": 3,
+    "name": "第三政党体系",
+    "span": "1856–1896",
+    "start": 1856,
+    "end": 1896,
+    "cleavage": "北方反奴/工业共和党 vs 南方重建后“铁南方”民主党 + 城市移民机器",
+    "anchors": ["林肯 1860", "内战与第 13–15 修正案", "1877 妥协与吉姆·克劳"],
+    "consensus_status": "consensus",
+    "consensus_note": "学界共识",
+    "source_ids": ["us_constitution", "key_1949", "senate_hist_divisions"]
+  },
+  {
+    "id": "ps4",
+    "order": 4,
+    "name": "第四政党体系",
+    "span": "1896–1932",
+    "start": 1896,
+    "end": 1932,
+    "cleavage": "麦金莱高关税工业共和党主导 vs 农业民粹民主党；进步主义跨党兴起",
+    "anchors": ["1896 麦金莱", "老罗斯福", "1913 参院直选", "1924 移民配额法"],
+    "consensus_status": "consensus",
+    "consensus_note": "学界共识",
+    "source_ids": ["house_clerk_divisions", "immigration_acts"]
+  },
+  {
+    "id": "ps5",
+    "order": 5,
+    "name": "第五政党体系",
+    "span": "1932–1968",
+    "start": 1932,
+    "end": 1968,
+    "cleavage": "罗斯福新政大联盟（北方劳工 + 非裔 + 城市天主教/犹太移民 + 南方白人）主导联邦",
+    "anchors": ["FDR 1932", "社保与工会法", "1964/65 民权与投票权法"],
+    "consensus_status": "consensus",
+    "consensus_note": "学界共识",
+    "source_ids": ["schickler_2016", "brookings_vsc"]
+  },
+  {
+    "id": "ps6",
+    "order": 6,
+    "name": "第六政党体系",
+    "span": "1968/1980–2016",
+    "start": 1968,
+    "end": 2016,
+    "cleavage": "南方翻红 + 基督教右翼 + 供给侧减税（共和党）vs 民权/都市/多元福利联盟（民主党）",
+    "anchors": ["1968 南方策略", "1972 初选改革", "1980 里根联盟", "1994 金里奇革命"],
+    "consensus_status": "debated_start",
+    "consensus_note": "学界存疑（起点存在 1964/1968/1980/1994 争议；参见 Mayhew 2002 对重组范式的批评）",
+    "source_ids": ["carmines_stimson_1989", "mayhew_2002", "grossmann_hopkins_2016"]
+  },
+  {
+    "id": "ps7",
+    "order": 7,
+    "name": "第七政党体系（拟议）",
+    "span": "2016–至今",
+    "start": 2016,
+    "end": 2026,
+    "cleavage": "学历与城乡大重组：非大学学历/农村/部分蓝领与拉丁裔右移 vs 高学历/大都市郊区左移",
+    "anchors": ["2016 蓝墙塌陷", "2022 Dobbs 案", "2024 阶层与族裔摆动"],
+    "consensus_status": "proposed",
+    "consensus_note": "学界存疑（部分学者视作第六体系城乡/文化极化的延续；单次中期选举不构成时代锚点）",
+    "source_ids": ["mayhew_2002", "pew_validated"]
+  }
+]

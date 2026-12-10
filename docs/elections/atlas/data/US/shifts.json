@@ -1,0 +1,121 @@
+[
+  {
+    "id": "shift-south-whites",
+    "group": "南方白人",
+    "direction": "蓝 → 深红",
+    "color": "#dc2626",
+    "summary": "1877 重建结束锁成民主党“铁南方”→ 1948 瑟蒙德出走 → 1964 戈德华特破冰 → 1994 南方国会翻红",
+    "metric_note": "民主党总统/联邦大选支持率估算趋势（%）",
+    "points": [
+      { "year": 1952, "val": 52, "note": "铁南方松动初期" },
+      { "year": 1964, "val": 36, "note": "民权法后深南五州翻红" },
+      { "year": 1980, "val": 35, "note": "里根整合南方白人" },
+      { "year": 1996, "val": 36, "note": "克林顿南方本土缓冲" },
+      { "year": 2012, "val": 27, "note": "深红固化" },
+      { "year": 2024, "val": 24, "note": "仅大都市郊区局部回蓝" }
+    ],
+    "source_ids": ["key_1949", "carmines_stimson_1989", "pew_validated"]
+  },
+  {
+    "id": "shift-black",
+    "group": "非裔选民",
+    "direction": "红 → 铁蓝",
+    "color": "#2563eb",
+    "summary": "1865 效忠“林肯之党”共和党 → 1936 新政救济首转向 → 1964 民权法后固化 85%–90% 民主党铁盘",
+    "metric_note": "民主党总统大选得票率（%）",
+    "points": [
+      { "year": 1932, "val": 25, "note": "仍偏“林肯之党”" },
+      { "year": 1936, "val": 71, "note": "新政转向 FDR" },
+      { "year": 1964, "val": 94, "note": "《民权法案》后彻底锁定" },
+      { "year": 1980, "val": 85, "note": "稳定基石" },
+      { "year": 2012, "val": 93, "note": "奥巴马连任高峰" },
+      { "year": 2024, "val": 85, "note": "年轻男性微松动，盘面仍稳（85%–90% 区间）" }
+    ],
+    "source_ids": ["schickler_2016", "carmines_stimson_1989", "pew_validated"]
+  },
+  {
+    "id": "shift-evangelicals",
+    "group": "白人福音派",
+    "direction": "摇摆 → 铁红",
+    "color": "#b91c1c",
+    "summary": "1976 尚可投卡特 → IRS 审查宗教隔离学校免税资格（Balmer 2014）与 Roe 案共同激活 → 1980 彻底翻红",
+    "metric_note": "民主党总统大选得票率（%）",
+    "points": [
+      { "year": 1976, "val": 49, "note": "南部浸信会卡特获高支持" },
+      { "year": 1980, "val": 33, "note": "道德多数派助里根" },
+      { "year": 1996, "val": 32, "note": "文化战争定型" },
+      { "year": 2004, "val": 21, "note": "小布什宗教动员高峰" },
+      { "year": 2016, "val": 16, "note": "高度绑定共和党" },
+      { "year": 2024, "val": 17, "note": "共和党最稳草根底盘" }
+    ],
+    "source_ids": ["balmer_2014", "pew_validated"]
+  },
+  {
+    "id": "shift-rustbelt",
+    "group": "五大湖铁锈带（宾/密/威）",
+    "direction": "蓝墙 → 双向摇摆",
+    "color": "#7c3aed",
+    "summary": "1992–2012 连续六届全蓝形成“蓝墙”（注：1972/80/84/88 共和党曾胜出，并非八十年铁蓝）→ 2016 塌陷为全美最剧烈摇摆带",
+    "metric_note": "宾/密/威三州民主党平均净胜率（pct，换算至 50 基准）",
+    "points": [
+      { "year": 1984, "val": 44, "note": "里根横扫三州（非蓝墙）" },
+      { "year": 1996, "val": 55, "note": "1992–2012 蓝墙成势" },
+      { "year": 2008, "val": 57, "note": "奥巴马蓝墙峰值" },
+      { "year": 2016, "val": 49, "note": "特朗普 0.2%–0.8% 击穿三州" },
+      { "year": 2020, "val": 51, "note": "拜登微弱回蓝" },
+      { "year": 2024, "val": 49, "note": "特朗普再度翻红" }
+    ],
+    "source_ids": ["ucsb_app_midterm", "pew_validated"]
+  },
+  {
+    "id": "shift-college-vs-latino",
+    "group": "高学历白人（郊区）",
+    "direction": "偏红 → 强蓝",
+    "color": "#0284c7",
+    "summary": "1980–2008 传统偏共和党富裕郊区，2016 后反民粹与 Dobbs 议题驱动大幅左移，与部分拉丁裔工薪右摆形成交叉剪刀差",
+    "metric_note": "民主党总统大选得票率（%）",
+    "points": [
+      { "year": 1984, "val": 36, "note": "里根郊区铁盘" },
+      { "year": 1996, "val": 44, "note": "克林顿开始蚕食" },
+      { "year": 2008, "val": 47, "note": "基本五五开" },
+      { "year": 2016, "val": 49, "note": "反民粹拐点" },
+      { "year": 2020, "val": 54, "note": "郊区高学历明确翻蓝" },
+      { "year": 2024, "val": 55, "note": "蓝营核心压舱石" }
+    ],
+    "source_ids": ["pew_validated"]
+  },
+  {
+    "id": "shift-catholics",
+    "group": "天主教选民（史上最大摇摆宗教群体）",
+    "direction": "强蓝 → 精准风向标",
+    "color": "#059669",
+    "summary": "1932–1960 新政联盟核心（肯尼迪获近八成），随白人天主教郊区化与堕胎议题分化，成为 1980 后全美最精准的总统胜负风向标",
+    "metric_note": "民主党总统大选得票率（%）",
+    "points": [
+      { "year": 1960, "val": 78, "note": "首位天主教总统肯尼迪峰值" },
+      { "year": 1972, "val": 48, "note": "尼克松首度撬动" },
+      { "year": 1980, "val": 42, "note": "里根民主党分化" },
+      { "year": 1996, "val": 53, "note": "克林顿回拉" },
+      { "year": 2012, "val": 50, "note": "白人天主教偏红 vs 拉丁裔偏蓝" },
+      { "year": 2024, "val": 44, "note": "随拉丁裔与工薪右摆转向共和党" }
+    ],
+    "source_ids": ["pew_validated", "grossmann_hopkins_2016"]
+  },
+  {
+    "id": "shift-gender-gap",
+    "group": "性别鸿沟（女性 vs 男性差值）",
+    "direction": "1980 定型并持续走阔",
+    "color": "#db2777",
+    "summary": "1980 年里根当选标志现代“性别鸿沟”成型：女性（尤高学历与未婚女性）持续偏蓝，男性（尤无大学学历与青年男性）持续偏红，Dobbs 案后进一步拉大",
+    "metric_note": "女性投民主党比例（%，男性约低 10–14 个百分点）",
+    "points": [
+      { "year": 1980, "val": 45, "note": "首次出现稳定 8pct 性别差" },
+      { "year": 1996, "val": 54, "note": "克林顿“足球妈妈”优势" },
+      { "year": 2008, "val": 56, "note": "两位数差距常态化" },
+      { "year": 2016, "val": 54, "note": "高学历女性大幅左移" },
+      { "year": 2020, "val": 55, "note": "郊区女性助拜登" },
+      { "year": 2024, "val": 53, "note": "青年男女剪刀差创纪录" }
+    ],
+    "source_ids": ["pew_validated"]
+  }
+]

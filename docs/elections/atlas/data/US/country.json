@@ -1,0 +1,91 @@
+{
+  "iso": "US",
+  "atlas_code": "ATLAS-01-US",
+  "name_zh": "美国",
+  "name_en": "United States",
+  "spec_version": "v3.1",
+  "last_verified": "2026-12-10",
+  "latest_slice": {
+    "id": "US-2026-midterm",
+    "file": "slices/US-2026-midterm.md",
+    "chapter_mirror": "US/06-2026中期切片与追踪台账.md",
+    "election_id": "US-2026-MID",
+    "label": "2026 年中期选举（第 120 届国会）"
+  },
+  "regime_type": "federal_presidential",
+  "chambers": [
+    { "id": "house", "name_zh": "众议院", "total": 435, "majority": 218, "supermajority": 290, "term_years": 2 },
+    { "id": "senate", "name_zh": "参议院", "total": 100, "majority": 51, "filibuster": 60, "supermajority": 67, "term_years": 6 }
+  ],
+  "veto_points": [
+    { "mechanism": "选举人团", "total": "538 票 / 4 年", "threshold": "270 票", "impact": "48 州+DC 赢者通吃（仅缅因、内布拉斯加按选区分票），逼资源集中 6–8 个摇摆州" },
+    { "mechanism": "众议院", "total": "435 席 / 2 年全选", "threshold": "218 席", "impact": "掌握税收与拨款首发权、传票调查权与弹劾发起权；每 10 年按普查重配" },
+    { "mechanism": "参院简单多数", "total": "100 席 / 6 年（2 年选 1/3）", "threshold": "51 票", "impact": "每州 2 席放大小州权重（50 平由副总统破局）；决定法官/内阁确认与预算调解" },
+    { "mechanism": "参院阻挠议事", "total": "100 席", "threshold": "60 票", "impact": "终止辩论（Cloture）门槛，常规联邦新法的真正生死线；41 票即可拖死立法" },
+    { "mechanism": "推翻否决 / 弹劾", "total": "众 435 / 参 100", "threshold": "众 290 / 参 67", "impact": "两院均须 2/3；分立政府下几乎不可能凑齐，历史上总统弹劾定罪从未成功" },
+    { "mechanism": "宪法修正案", "total": "国会 + 50 州", "threshold": "两院 2/3 + 38 州", "impact": "修宪极难，迫使宪法演化高度依赖最高法院释宪" }
+  ],
+  "budget_actuals": {
+    "source_ids": ["cbo_mbr_fy26", "treasury_mts_fy26"],
+    "note": "净利息支出已于 FY2024 首次超过国防支出（非 FY2026 首次）；以下采用 CBO 月度预算回顾与财政部 MTS 实际执行数。",
+    "years": [
+      {
+        "fy": "FY2025（实际）",
+        "outlays_t": 7.01,
+        "revenues_t": 5.23,
+        "deficit_t": 1.775,
+        "deficit_gdp_pct": 5.8,
+        "net_interest_b": 970,
+        "defense_b": 893,
+        "public_debt_gdp_pct": 98.0
+      },
+      {
+        "fy": "FY2026（实际）",
+        "outlays_t": 7.396,
+        "revenues_t": 5.40,
+        "deficit_t": 1.993,
+        "deficit_gdp_pct": 6.2,
+        "net_interest_b": 1050,
+        "defense_b": 950,
+        "public_debt_gdp_pct": 100.0
+      }
+    ],
+    "structural_shares": [
+      { "item": "法定强制支出（Mandatory）", "share": "约 60%", "note": "社保与 Medicare/Medicaid/ACA 依永久法律自动拨付，无需国会年审" },
+      { "item": "国债净利息（Net Interest）", "share": "约 14%（FY2024 起超国防）", "note": "FY2025 达 $970B，FY2026 突破 $1.0T–$1.1T，受高利率与债务存量双挤压" },
+      { "item": "国防可裁量（Defense）", "share": "约 12%–13%", "note": "FY2025 约 $893B，FY2026 扩至 $950B+，受军工选区就业与两党鹰派托底" },
+      { "item": "非国防可裁量（Nondefense）", "share": "约 13%–14%", "note": "全部联邦民事部委、科研、基建与外交挤于此；历次政府关门实质仅切此余量" }
+    ]
+  },
+  "midterm_2026_summary": {
+    "date": "2026-11-03",
+    "turnout_millions": 124.3,
+    "house_dem": 260,
+    "house_gop": 173,
+    "house_pending": 2,
+    "house_pending_detail": "路易斯安那州第 5、第 6 选区（丛林初选未过半，12 月 12 日决选）",
+    "house_gop_change_elected_basis": -47,
+    "house_dem_change_elected_basis": 45,
+    "house_gop_change_seated_basis": -45,
+    "house_dem_change_seated_basis": 46,
+    "senate_dem_caucus": 56,
+    "senate_gop": 44,
+    "senate_dem_gain": 9,
+    "governors_dem": 30,
+    "governors_gop": 20,
+    "state_chambers_flipped_dem": 12,
+    "senate_flips": [
+      { "state": "缅因（ME）", "incumbent": "Susan Collins (R)", "winner": "Troy Jackson (D)", "type": "常规换届", "note": "终结柯林斯近 30 年参议员生涯" },
+      { "state": "北卡罗来纳（NC）", "incumbent": "Thom Tillis (R，退休)", "winner": "Roy Cooper (D)", "type": "空缺席位", "note": "前民主党州长库珀击败迈克尔·沃特利" },
+      { "state": "艾奥瓦（IA）", "incumbent": "Joni Ernst (R)", "winner": "民主党候选人 (D)", "type": "常规换届", "note": "中西部农业州在关税与通胀承压下翻蓝" },
+      { "state": "俄亥俄（OH）", "incumbent": "Jon Husted (R，任命)", "winner": "Sherrod Brown (D)", "type": "特别选举", "note": "万斯出任副总统留下的空缺，谢罗德·布朗重返参院" },
+      { "state": "阿拉斯加（AK）", "incumbent": "Dan Sullivan (R)", "winner": "Mary Peltola (D)", "type": "常规换届", "note": "RCV 排序选制下前众议员佩尔托拉翻盘" },
+      { "state": "德克萨斯（TX）", "incumbent": "共和党席位 (R)", "winner": "James Talarico (D)", "type": "常规换届", "note": "2026 最大冷门之一，南方民粹民主党路线代表样本" },
+      { "state": "南卡罗来纳（SC）", "incumbent": "共和党席位 (R)", "winner": "Annie Andrews (D)", "type": "常规换届", "note": "深红州爆冷翻盘（医疗/地方民生动员）" },
+      { "state": "堪萨斯（KS）", "incumbent": "Roger Marshall (R)", "winner": "Adam Hamilton (D)", "type": "常规换届", "note": "大平原红州受农业关税与医保议题反噬爆冷" },
+      { "state": "密西西比（MS）", "incumbent": "共和党席位 (R)", "winner": "民主党候选人 (D)", "type": "常规换届", "note": "深南高非裔占比州在超高动员下压线翻蓝（Ballotpedia/PBS 计入 9 席翻盘总账）" }
+    ],
+    "senate_notable_hold": "内布拉斯加（NE）：无党籍反建制候选人 Dan Osborn 虽获高度关注，最终由共和党守住席位。",
+    "source_ids": ["ballotpedia_2026", "ap_2026_midterm", "pbs_2026_senate"]
+  }
+}

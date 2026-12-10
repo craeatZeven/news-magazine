@@ -1,0 +1,167 @@
+{
+  "roots": [
+    { "id": "root-progressive-gop", "name": "东北温和/艾森豪威尔共和党", "era": "1900–1964", "bloc": "GOP" },
+    { "id": "root-goldwater-evang", "name": "戈德华特 / 道德多数派 / 福音派", "era": "1964–1980s", "bloc": "GOP" },
+    { "id": "root-federalist-gingrich", "name": "联邦党人学会 / 金里奇建制", "era": "1982–1994", "bloc": "GOP" },
+    { "id": "root-neocon-coldwar", "name": "冷战反共自由派 / 鹰派官僚", "era": "1970s–2000s", "bloc": "MIX" },
+    { "id": "root-perot-teaparty", "name": "佩罗 / 布坎南 / 2010 茶党", "era": "1992–2010s", "bloc": "GOP" },
+    { "id": "root-silicon-libertarian", "name": "硅谷自由意志 / 国防 AI 资本", "era": "2010s–", "bloc": "MIX" },
+    { "id": "root-newdeal-labor", "name": "1932 新政劳工与产业工会", "era": "1932–1980s", "bloc": "DEM" },
+    { "id": "root-southern-populist", "name": "战后南方经济民粹（去隔离化）", "era": "1940s–1970s", "bloc": "DEM" },
+    { "id": "root-civilrights-rainbow", "name": "1964 民权运动 / 彩虹联盟", "era": "1964–1988", "bloc": "DEM" },
+    { "id": "root-dlc-clinton", "name": "1985 DLC / 克林顿新民主党", "era": "1985–2000s", "bloc": "DEM" },
+    { "id": "root-mcgovern-sanders", "name": "1972 麦戈文 / DSA / 2016 桑德斯", "era": "1972–2016", "bloc": "DEM" }
+  ],
+  "factions": [
+    {
+      "id": "gop-maga",
+      "party_id": "US_GOP",
+      "name": "美国优先 / MAGA & 科技右翼",
+      "short_name": "MAGA & 科技右翼",
+      "parents": [
+        { "from_id": "root-perot-teaparty", "since": 1992, "until": 2016, "weight": 3 },
+        { "from_id": "root-silicon-libertarian", "since": 2016, "until": null, "weight": 2 },
+        { "from_id": "root-newdeal-labor", "since": 2016, "until": null, "weight": 2 }
+      ],
+      "donors": "传统能源、汽车、NRA + 硅谷加密与国防 AI 资本",
+      "base": "铁锈带与农村无大学学历工薪、部分男性与拉丁裔蓝领",
+      "tension": "反战孤立“另类 MAGA”与高技术优绩/产业政策派之间存在结构摩擦",
+      "source_ids": ["pew_validated", "t3_guashu_2026"]
+    },
+    {
+      "id": "gop-evangelical",
+      "party_id": "US_GOP",
+      "name": "自由党团 / 基督教福音派右翼",
+      "short_name": "自由党团 / 福音派",
+      "parents": [
+        { "from_id": "root-goldwater-evang", "since": 1964, "until": null, "weight": 3 },
+        { "from_id": "root-perot-teaparty", "since": 2010, "until": null, "weight": 2 }
+      ],
+      "donors": "红州能源与本土财团、福音派教会与宗教保守网络",
+      "base": "深南与中西部白人福音派、传统财政保守红州选民",
+      "tension": "文化上拥抱强硬右翼，但在赤字扩张与行政专断上与民粹派存在暗战",
+      "source_ids": ["balmer_2014", "grossmann_hopkins_2016"]
+    },
+    {
+      "id": "gop-constitutional",
+      "party_id": "US_GOP",
+      "name": "宪法保守与国会建制派",
+      "short_name": "宪法保守 / 建制派",
+      "parents": [
+        { "from_id": "root-federalist-gingrich", "since": 1982, "until": null, "weight": 3 },
+        { "from_id": "root-goldwater-evang", "since": 1980, "until": 2016, "weight": 1 }
+      ],
+      "donors": "保守法学基金、传统商界与美国商会",
+      "base": "红州法律精英、职业建制参议员",
+      "tension": "深耕最高法与参院程序；内部在司法原旨主义激进派与建制持重派间存在路线分叉",
+      "source_ids": ["brookings_vsc", "scotus_archive"]
+    },
+    {
+      "id": "gop-neocon",
+      "party_id": "US_GOP",
+      "name": "新保守主义（Neocons）",
+      "short_name": "新保守派",
+      "parents": [
+        { "from_id": "root-neocon-coldwar", "since": 1972, "until": null, "weight": 3 }
+      ],
+      "donors": "军工复合体、外交安全智库与跨届旋转门",
+      "base": "精英智库与国安官僚（缺乏本土选票底盘）",
+      "tension": "党派黏性弱，部分融入共和党对华/对伊鹰派，部分流向民主党外交建制",
+      "source_ids": ["grossmann_hopkins_2016", "t3_guashu_2026"]
+    },
+    {
+      "id": "gop-rockefeller",
+      "party_id": "US_GOP",
+      "name": "洛克菲勒温和建制派（边缘化）",
+      "short_name": "洛克菲勒温和派",
+      "parents": [
+        { "from_id": "root-progressive-gop", "since": 1952, "until": 2016, "weight": 3 }
+      ],
+      "donors": "东北部老牌产业与华尔街世家",
+      "base": "东北部郊区温和中产（1990s 起大量选民转向民主党）",
+      "tension": "1964 后持续萎缩，被党内贴上 RINO 标签，在当代国会极度边缘化",
+      "source_ids": ["carmines_stimson_1989", "brookings_vsc"]
+    },
+    {
+      "id": "dem-labor",
+      "party_id": "US_DEM",
+      "name": "老劳工 / 蓝狗温和派",
+      "short_name": "老劳工 / 蓝狗派",
+      "parents": [
+        { "from_id": "root-newdeal-labor", "since": 1932, "until": null, "weight": 3 }
+      ],
+      "donors": "五大湖制造业与建筑工会",
+      "base": "中老年白人蓝领、传统工业镇选民",
+      "tension": "随去工业化长期萎缩老龄化，选民向 MAGA 与本土民粹持续分流",
+      "source_ids": ["schickler_2016", "pew_validated"]
+    },
+    {
+      "id": "dem-civilrights",
+      "party_id": "US_DEM",
+      "name": "黑人党团与自由民主派",
+      "short_name": "黑人党团 / 民权派",
+      "parents": [
+        { "from_id": "root-civilrights-rainbow", "since": 1964, "until": null, "weight": 3 }
+      ],
+      "donors": "黑人教会网络、平权倡导团体与主流传媒",
+      "base": "非裔铁票、城市女性与多元族裔中产",
+      "tension": "掌握国会党鞭与道德高地，但建制派近年面临年轻进步派初选挑战",
+      "source_ids": ["carmines_stimson_1989", "grossmann_hopkins_2016"]
+    },
+    {
+      "id": "dem-clinton",
+      "party_id": "US_DEM",
+      "name": "新民主党 / 丰饶主义供给派",
+      "short_name": "新民主 / 丰饶派",
+      "parents": [
+        { "from_id": "root-dlc-clinton", "since": 1985, "until": null, "weight": 3 },
+        { "from_id": "root-progressive-gop", "since": 1996, "until": null, "weight": 2 }
+      ],
+      "donors": "华尔街温和资本、硅谷主流与大都市郊区专业阶层",
+      "base": "高学历富裕郊区中间选民（承接大量前洛克菲勒郊区选民）",
+      "tension": "试图用放松审批+大建住房与清洁能源重夺中间盘，但基层动员偏弱",
+      "source_ids": ["pew_validated", "grossmann_hopkins_2016"]
+    },
+    {
+      "id": "dem-establishment",
+      "party_id": "US_DEM",
+      "name": "国会山建制控盘派",
+      "short_name": "国会山建制派",
+      "parents": [
+        { "from_id": "root-dlc-clinton", "since": 1992, "until": null, "weight": 2 },
+        { "from_id": "root-newdeal-labor", "since": 1964, "until": 2008, "weight": 1 },
+        { "from_id": "root-neocon-coldwar", "since": 2016, "until": null, "weight": 1 }
+      ],
+      "donors": "跨国资产管理巨头、大型科技与药企合规献金",
+      "base": "深蓝大都市中产阶级化白领",
+      "tension": "文化偏左、经济亲跨国资本，面临代际退潮与草根反叛",
+      "source_ids": ["brookings_vsc", "t3_guashu_2026"]
+    },
+    {
+      "id": "dem-progressive",
+      "party_id": "US_DEM",
+      "name": "进步派 & DSA 都市民主社会主义者",
+      "short_name": "进步派 / DSA",
+      "parents": [
+        { "from_id": "root-mcgovern-sanders", "since": 1972, "until": null, "weight": 3 }
+      ],
+      "donors": "草根小额捐款（$5–$15）、高校与独立播客/短视频生态",
+      "base": "高学历低收入青年、穆斯林与大都市租户/新移民",
+      "tension": "擅长纽约/芝加哥等深蓝都市地推夺权，但全国普选外溢与候选人审查受限",
+      "source_ids": ["pew_validated", "t3_guashu_2026"]
+    },
+    {
+      "id": "dem-south-populist",
+      "party_id": "US_DEM",
+      "name": "南方民粹民主党（新锐）",
+      "short_name": "南方民粹民主党",
+      "parents": [
+        { "from_id": "root-southern-populist", "since": 1970, "until": null, "weight": 3 }
+      ],
+      "donors": "地方医疗从业者、中小企业与反州外资本联盟",
+      "base": "南方与阳光带温和宗教中产、白卡/医保受益群体",
+      "tension": "主打温和宗教+护医保+反州外大资本，但在文化议题上与都市 DSA 路线互斥",
+      "source_ids": ["key_1949", "t3_guashu_2026"]
+    }
+  ]
+}

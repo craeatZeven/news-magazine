@@ -1,0 +1,43 @@
+election_id,year,congress,chamber,incumbent_party_id,seat_change,chamber_total,pct_change,senate_change,leader,note,source_id
+US-1862-MID,1862,38,house,US_GOP,-3,184,-1.63,8,林肯,内战中期，共和党保住多数并扩参院,ucsb_app_midterm
+US-1866-MID,1866,40,house,US_GOP,-2,193,-1.04,0,约翰逊,激进共和党压倒总统主导重建,ucsb_app_midterm
+US-1870-MID,1870,42,house,US_GOP,-31,243,-12.76,-4,格兰特,南方各州重返国会后民主党回升,ucsb_app_midterm
+US-1874-MID,1874,44,house,US_GOP,-96,292,-32.88,-8,格兰特,1873 恐慌引爆重挫，民主党首夺战后众院,ucsb_app_midterm
+US-1878-MID,1878,46,house,US_GOP,-9,293,-3.07,-6,海斯,重建终结后分立国会固化,ucsb_app_midterm
+US-1882-MID,1882,48,house,US_GOP,-33,325,-10.15,3,阿瑟,镀金时代关税与文官改革拉锯,ucsb_app_midterm
+US-1886-MID,1886,50,house,US_DEM,-15,325,-4.62,3,克利夫兰,克利夫兰首任小幅失分,ucsb_app_midterm
+US-1890-MID,1890,52,house,US_GOP,-85,332,-25.60,0,B. 哈里森,麦金莱高关税法引发选民强烈反噬,ucsb_app_midterm
+US-1894-MID,1894,54,house,US_DEM,-125,357,-35.01,-4,克利夫兰,1893 大恐慌酿成史上最大众院崩盘（-35.0%）,ucsb_app_midterm
+US-1898-MID,1898,56,house,US_GOP,-19,357,-5.32,9,麦金莱,美西战争后共和党稳固第四体系,ucsb_app_midterm
+US-1902-MID,1902,58,house,US_GOP,9,386,2.33,2,老罗斯福,1900 普查后众院扩容致执政党名义增席,ucsb_app_midterm
+US-1906-MID,1906,60,house,US_GOP,-28,386,-7.25,3,老罗斯福,进步主义改革期常规回调,ucsb_app_midterm
+US-1910-MID,1910,62,house,US_GOP,-57,391,-14.58,-8,塔夫脱,共和党保守/进步内裂，民主党重夺众院,ucsb_app_midterm
+US-1914-MID,1914,64,house,US_DEM,-61,435,-14.02,5,威尔逊,众院定格 435 席；进步党选民回流共和党,ucsb_app_midterm
+US-1918-MID,1918,66,house,US_DEM,-22,435,-5.06,-6,威尔逊,一战尾声共和党重夺两院并阻击国联,ucsb_app_midterm
+US-1922-MID,1922,68,house,US_GOP,-77,435,-17.70,-6,哈定,战后通胀与农业衰退重创共和党,ucsb_app_midterm
+US-1926-MID,1926,70,house,US_GOP,-9,435,-2.07,-6,柯立芝,咆哮二十年代繁荣期小幅失分,ucsb_app_midterm
+US-1930-MID,1930,72,house,US_GOP,-52,435,-11.95,-8,胡佛,大萧条爆发，共和党丢掉众院多数,ucsb_app_midterm
+US-1934-MID,1934,74,house,US_DEM,9,435,2.07,10,罗斯福,新政蜜月期罕见执政党两院双增,ucsb_app_midterm
+US-1938-MID,1938,76,house,US_DEM,-72,435,-16.55,-7,罗斯福,1937 衰退叠加填塞法院争议，跨党保守联盟成型,ucsb_app_midterm
+US-1942-MID,1942,78,house,US_DEM,-45,435,-10.34,-9,罗斯福,二战中期物价管制引发大幅回调,ucsb_app_midterm
+US-1946-MID,1946,80,house,US_DEM,-56,435,-12.87,-12,杜鲁门,战后通胀与罢工潮，共和党 16 年首夺两院,ucsb_app_midterm
+US-1950-MID,1950,82,house,US_DEM,-28,435,-6.44,-6,杜鲁门,朝鲜战争与麦卡锡主义冲击,ucsb_app_midterm
+US-1954-MID,1954,84,house,US_GOP,-18,435,-4.14,-1,艾森豪威尔,民主党重夺并开启长达 40 年众院主导,ucsb_app_midterm
+US-1958-MID,1958,86,house,US_GOP,-48,436,-11.01,-13,艾森豪威尔,1958 衰退引发二战后最重参院失分（-13）,ucsb_app_midterm
+US-1962-MID,1962,88,house,US_DEM,-4,435,-0.92,3,肯尼迪,古巴导弹危机凝聚支持，仅失 4 席,ucsb_app_midterm
+US-1966-MID,1966,90,house,US_DEM,-47,435,-10.80,-4,约翰逊,越战与民权后白人反扑，共和党反弹,ucsb_app_midterm
+US-1970-MID,1970,92,house,US_GOP,-12,435,-2.76,2,尼克松,沉默大多数对冲衰退，损失温和,ucsb_app_midterm
+US-1974-MID,1974,94,house,US_GOP,-48,435,-11.03,-5,福特,水门事件清洗；翌年参院阻挠门槛降至 60 票,ucsb_app_midterm
+US-1978-MID,1978,96,house,US_DEM,-15,435,-3.45,-3,卡特,滞胀抬头与税收反抗初现,ucsb_app_midterm
+US-1982-MID,1982,98,house,US_GOP,-26,435,-5.98,1,里根,沃尔克加息衰退冲击众院，参院守住,ucsb_app_midterm
+US-1986-MID,1986,100,house,US_GOP,-5,435,-1.15,-8,里根,众院微损但民主党重夺参议院,ucsb_app_midterm
+US-1990-MID,1990,102,house,US_GOP,-8,435,-1.84,-1,老布什,经济放缓与违背不加税承诺,ucsb_app_midterm
+US-1994-MID,1994,104,house,US_DEM,-54,435,-12.41,-8,克林顿,金里奇革命终结民主党 40 年众院垄断且南方首翻红,ucsb_app_midterm
+US-1998-MID,1998,106,house,US_DEM,4,435,0.92,0,克林顿,经济繁荣+弹劾反噬，战后首次中期增席,ucsb_app_midterm
+US-2002-MID,2002,108,house,US_GOP,8,435,1.84,2,小布什,9·11 聚旗效应助执政党罕见增席,ucsb_app_midterm
+US-2006-MID,2006,110,house,US_GOP,-30,435,-6.90,-6,小布什,伊拉克战争泥潭，民主党重夺两院（佩洛西/里德）,ucsb_app_midterm
+US-2010-MID,2010,112,house,US_DEM,-63,435,-14.48,-6,奥巴马,ACA 医改引爆茶党海啸，共和党掌控十年划区,ucsb_app_midterm
+US-2014-MID,2014,114,house,US_DEM,-13,435,-2.99,-9,奥巴马,共和党大夺参院 9 席掌控国会两院,ucsb_app_midterm
+US-2018-MID,2018,116,house,US_GOP,-41,435,-9.43,2,特朗普,高学历大都市郊区大规模翻蓝，众院易手,ucsb_app_midterm
+US-2022-MID,2022,118,house,US_DEM,-9,435,-2.07,1,拜登,Dobbs 堕胎判例对冲通胀，近百年罕见小失分,ucsb_app_midterm
+US-2026-MID,2026,120,house,US_GOP,-47,435,-10.80,-9,特朗普,按上届当选口径共 220→173（-47，路州 2 席决选待定；按选前在任 218→173 为 -45）；参院 -9 追平 1958 后最大执政党参院失分,ballotpedia_2026

@@ -1,0 +1,842 @@
+[
+  {
+    "election_id": "US-1800-PRES",
+    "year": 1800,
+    "term_label": "第 7 届国会",
+    "head_of_govt": "托马斯·杰斐逊",
+    "head_party_id": "US_DR",
+    "coalition_party_ids": [
+      "US_DR"
+    ],
+    "status": "unified",
+    "status_zh": "统一政府（民主共和）",
+    "ev_or_margin": "73–65 EV",
+    "note": "首次政党和平交权；联邦党衰落起点",
+    "source_id": "house_clerk_divisions"
+  },
+  {
+    "election_id": "US-1828-PRES",
+    "year": 1828,
+    "term_label": "第 21 届国会",
+    "head_of_govt": "安德鲁·杰克逊",
+    "head_party_id": "US_DEM",
+    "coalition_party_ids": [
+      "US_DEM"
+    ],
+    "status": "unified",
+    "status_zh": "统一政府（民主）",
+    "ev_or_margin": "178–83 EV",
+    "note": "大众普选与杰克逊民粹确立第二政党体系",
+    "source_id": "senate_hist_divisions"
+  },
+  {
+    "election_id": "US-1860-PRES",
+    "year": 1860,
+    "term_label": "第 37 届国会",
+    "head_of_govt": "亚伯拉罕·林肯",
+    "head_party_id": "US_GOP",
+    "coalition_party_ids": [
+      "US_GOP"
+    ],
+    "status": "unified",
+    "status_zh": "统一政府（共和）",
+    "ev_or_margin": "180–123 EV",
+    "note": "奴隶制撕裂民主党；共和党首入白宫触发内战",
+    "source_id": "senate_hist_divisions"
+  },
+  {
+    "election_id": "US-1876-PRES",
+    "year": 1876,
+    "term_label": "第 45 届国会",
+    "head_of_govt": "拉瑟福德·海斯",
+    "head_party_id": "US_GOP",
+    "coalition_party_ids": [
+      "US_GOP"
+    ],
+    "status": "divided",
+    "status_zh": "分立政府",
+    "ev_or_margin": "185–184 EV",
+    "note": "1877 妥协终结重建；开启百年“民主党铁南方”",
+    "source_id": "senate_hist_divisions"
+  },
+  {
+    "election_id": "US-1894-MID",
+    "year": 1894,
+    "term_label": "第 54 届国会",
+    "head_of_govt": "格罗弗·克利夫兰",
+    "head_party_id": "US_DEM",
+    "coalition_party_ids": [
+      "US_DEM"
+    ],
+    "status": "divided",
+    "status_zh": "分立政府",
+    "ev_or_margin": "-125 众 (-35.0%)",
+    "note": "1893 恐慌重创民主党；奠定工业共和党主导格局",
+    "source_id": "house_clerk_divisions"
+  },
+  {
+    "election_id": "US-1896-PRES",
+    "year": 1896,
+    "term_label": "第 55 届国会",
+    "head_of_govt": "威廉·麦金莱",
+    "head_party_id": "US_GOP",
+    "coalition_party_ids": [
+      "US_GOP"
+    ],
+    "status": "unified",
+    "status_zh": "统一政府（共和）",
+    "ev_or_margin": "271–176 EV",
+    "note": "金本位与高关税联盟确立第四政党体系",
+    "source_id": "senate_hist_divisions"
+  },
+  {
+    "election_id": "US-1912-PRES",
+    "year": 1912,
+    "term_label": "第 63 届国会",
+    "head_of_govt": "伍德罗·威尔逊",
+    "head_party_id": "US_DEM",
+    "coalition_party_ids": [
+      "US_DEM"
+    ],
+    "status": "unified",
+    "status_zh": "统一政府（民主）",
+    "ev_or_margin": "435–88–8 EV",
+    "note": "老罗斯福进步党分裂共和党；威尔逊开启进步主义立法",
+    "source_id": "senate_hist_divisions"
+  },
+  {
+    "election_id": "US-1922-MID",
+    "year": 1922,
+    "term_label": "第 68 届国会",
+    "head_of_govt": "沃伦·哈定",
+    "head_party_id": "US_GOP",
+    "coalition_party_ids": [
+      "US_GOP"
+    ],
+    "status": "unified",
+    "status_zh": "统一政府（共和）",
+    "ev_or_margin": "-77 众 (-17.7%)",
+    "note": "战后通胀与农业危机重创共和党，众院多数剧缩",
+    "source_id": "house_clerk_divisions"
+  },
+  {
+    "election_id": "US-1932-PRES",
+    "year": 1932,
+    "term_label": "第 73 届国会",
+    "head_of_govt": "富兰克林·罗斯福",
+    "head_party_id": "US_DEM",
+    "coalition_party_ids": [
+      "US_DEM"
+    ],
+    "status": "unified",
+    "status_zh": "统一政府（民主）",
+    "ev_or_margin": "472–59 EV",
+    "note": "大萧条催生新政联盟（劳工+南方白人+城市移民）",
+    "source_id": "house_clerk_divisions"
+  },
+  {
+    "election_id": "US-1934-MID",
+    "year": 1934,
+    "term_label": "第 74 届国会",
+    "head_of_govt": "富兰克林·罗斯福",
+    "head_party_id": "US_DEM",
+    "coalition_party_ids": [
+      "US_DEM"
+    ],
+    "status": "unified",
+    "status_zh": "统一政府（民主）",
+    "ev_or_margin": "+9 众 / +10 参",
+    "note": "新政蜜月期罕见执政党两院双增",
+    "source_id": "house_clerk_divisions"
+  },
+  {
+    "election_id": "US-1936-PRES",
+    "year": 1936,
+    "term_label": "第 75 届国会",
+    "head_of_govt": "富兰克林·罗斯福",
+    "head_party_id": "US_DEM",
+    "coalition_party_ids": [
+      "US_DEM"
+    ],
+    "status": "unified",
+    "status_zh": "统一政府（民主）",
+    "ev_or_margin": "523–8 EV",
+    "note": "非裔选民大举转向 FDR，新政联盟达峰",
+    "source_id": "house_clerk_divisions"
+  },
+  {
+    "election_id": "US-1938-MID",
+    "year": 1938,
+    "term_label": "第 76 届国会",
+    "head_of_govt": "富兰克林·罗斯福",
+    "head_party_id": "US_DEM",
+    "coalition_party_ids": [
+      "US_DEM"
+    ],
+    "status": "unified",
+    "status_zh": "统一政府（民主）",
+    "ev_or_margin": "-72 众 (-16.6%)",
+    "note": "南方保守派与共和党形成跨党“保守联盟”制衡新政",
+    "source_id": "house_clerk_divisions"
+  },
+  {
+    "election_id": "US-1940-PRES",
+    "year": 1940,
+    "term_label": "第 77 届国会",
+    "head_of_govt": "富兰克林·罗斯福",
+    "head_party_id": "US_DEM",
+    "coalition_party_ids": [
+      "US_DEM"
+    ],
+    "status": "unified",
+    "status_zh": "统一政府（民主）",
+    "ev_or_margin": "449–82 EV",
+    "note": "罗斯福打破两任惯例三连任",
+    "source_id": "house_clerk_divisions"
+  },
+  {
+    "election_id": "US-1942-MID",
+    "year": 1942,
+    "term_label": "第 78 届国会",
+    "head_of_govt": "富兰克林·罗斯福",
+    "head_party_id": "US_DEM",
+    "coalition_party_ids": [
+      "US_DEM"
+    ],
+    "status": "unified",
+    "status_zh": "统一政府（民主）",
+    "ev_or_margin": "-45 众 / -9 参",
+    "note": "二战中期物价管制触发国会大幅回调",
+    "source_id": "house_clerk_divisions"
+  },
+  {
+    "election_id": "US-1944-PRES",
+    "year": 1944,
+    "term_label": "第 79 届国会",
+    "head_of_govt": "富兰克林·罗斯福",
+    "head_party_id": "US_DEM",
+    "coalition_party_ids": [
+      "US_DEM"
+    ],
+    "status": "unified",
+    "status_zh": "统一政府（民主）",
+    "ev_or_margin": "432–99 EV",
+    "note": "战时四连任，杜鲁门继任副总统",
+    "source_id": "house_clerk_divisions"
+  },
+  {
+    "election_id": "US-1946-MID",
+    "year": 1946,
+    "term_label": "第 80 届国会",
+    "head_of_govt": "哈里·杜鲁门",
+    "head_party_id": "US_DEM",
+    "coalition_party_ids": [
+      "US_DEM"
+    ],
+    "status": "divided",
+    "status_zh": "分立政府",
+    "ev_or_margin": "-56 众 / -12 参",
+    "note": "共和党 16 年来首夺两院，通过《塔夫脱-哈特莱法》",
+    "source_id": "house_clerk_divisions"
+  },
+  {
+    "election_id": "US-1948-PRES",
+    "year": 1948,
+    "term_label": "第 81 届国会",
+    "head_of_govt": "哈里·杜鲁门",
+    "head_party_id": "US_DEM",
+    "coalition_party_ids": [
+      "US_DEM"
+    ],
+    "status": "unified",
+    "status_zh": "统一政府（民主）",
+    "ev_or_margin": "303–189–39 EV",
+    "note": "瑟蒙德州权民主党（Dixiecrats）首次携南方州出走",
+    "source_id": "house_clerk_divisions"
+  },
+  {
+    "election_id": "US-1950-MID",
+    "year": 1950,
+    "term_label": "第 82 届国会",
+    "head_of_govt": "哈里·杜鲁门",
+    "head_party_id": "US_DEM",
+    "coalition_party_ids": [
+      "US_DEM"
+    ],
+    "status": "unified",
+    "status_zh": "统一政府（民主）",
+    "ev_or_margin": "-28 众 / -6 参",
+    "note": "朝鲜战争初期民主党保住微弱多数",
+    "source_id": "house_clerk_divisions"
+  },
+  {
+    "election_id": "US-1952-PRES",
+    "year": 1952,
+    "term_label": "第 83 届国会",
+    "head_of_govt": "德怀特·艾森豪威尔",
+    "head_party_id": "US_GOP",
+    "coalition_party_ids": [
+      "US_GOP"
+    ],
+    "status": "unified",
+    "status_zh": "统一政府（共和）",
+    "ev_or_margin": "442–89 EV",
+    "note": "艾森豪威尔重夺白宫与两院，确立现代共和党共识",
+    "source_id": "house_clerk_divisions"
+  },
+  {
+    "election_id": "US-1954-MID",
+    "year": 1954,
+    "term_label": "第 84 届国会",
+    "head_of_govt": "德怀特·艾森豪威尔",
+    "head_party_id": "US_GOP",
+    "coalition_party_ids": [
+      "US_GOP"
+    ],
+    "status": "divided",
+    "status_zh": "分立政府",
+    "ev_or_margin": "-18 众",
+    "note": "民主党夺回并开启长达 40 年众议院主导权",
+    "source_id": "house_clerk_divisions"
+  },
+  {
+    "election_id": "US-1956-PRES",
+    "year": 1956,
+    "term_label": "第 85 届国会",
+    "head_of_govt": "德怀特·艾森豪威尔",
+    "head_party_id": "US_GOP",
+    "coalition_party_ids": [
+      "US_GOP"
+    ],
+    "status": "divided",
+    "status_zh": "分立政府",
+    "ev_or_margin": "457–73 EV",
+    "note": "艾森豪威尔高票连任但未带红国会",
+    "source_id": "house_clerk_divisions"
+  },
+  {
+    "election_id": "US-1958-MID",
+    "year": 1958,
+    "term_label": "第 86 届国会",
+    "head_of_govt": "德怀特·艾森豪威尔",
+    "head_party_id": "US_GOP",
+    "coalition_party_ids": [
+      "US_GOP"
+    ],
+    "status": "divided",
+    "status_zh": "分立政府",
+    "ev_or_margin": "-48 众 / -13 参",
+    "note": "战后最惨重执政党参院失分（-13），北方自由派大举入国会",
+    "source_id": "house_clerk_divisions"
+  },
+  {
+    "election_id": "US-1960-PRES",
+    "year": 1960,
+    "term_label": "第 87 届国会",
+    "head_of_govt": "约翰·肯尼迪",
+    "head_party_id": "US_DEM",
+    "coalition_party_ids": [
+      "US_DEM"
+    ],
+    "status": "unified",
+    "status_zh": "统一政府（民主）",
+    "ev_or_margin": "303–219 EV",
+    "note": "首位天主教总统险胜尼克松，夏威夷/阿拉斯加入联邦后参院定格 100 席",
+    "source_id": "house_clerk_divisions"
+  },
+  {
+    "election_id": "US-1962-MID",
+    "year": 1962,
+    "term_label": "第 88 届国会",
+    "head_of_govt": "约翰·肯尼迪",
+    "head_party_id": "US_DEM",
+    "coalition_party_ids": [
+      "US_DEM"
+    ],
+    "status": "unified",
+    "status_zh": "统一政府（民主）",
+    "ev_or_margin": "-4 众 / +3 参",
+    "note": "古巴导弹危机凝聚民意，几乎无损",
+    "source_id": "house_clerk_divisions"
+  },
+  {
+    "election_id": "US-1964-PRES",
+    "year": 1964,
+    "term_label": "第 89 届国会",
+    "head_of_govt": "林登·约翰逊",
+    "head_party_id": "US_DEM",
+    "coalition_party_ids": [
+      "US_DEM"
+    ],
+    "status": "unified",
+    "status_zh": "统一政府（民主）",
+    "ev_or_margin": "486–52 EV",
+    "note": "《民权法案》签字后戈德华特首夺深南五州，南方换边破冰",
+    "source_id": "house_clerk_divisions"
+  },
+  {
+    "election_id": "US-1966-MID",
+    "year": 1966,
+    "term_label": "第 90 届国会",
+    "head_of_govt": "林登·约翰逊",
+    "head_party_id": "US_DEM",
+    "coalition_party_ids": [
+      "US_DEM"
+    ],
+    "status": "unified",
+    "status_zh": "统一政府（民主）",
+    "ev_or_margin": "-47 众 (-10.8%)",
+    "note": "越战与都市骚乱触发保守派强力回弹",
+    "source_id": "house_clerk_divisions"
+  },
+  {
+    "election_id": "US-1968-PRES",
+    "year": 1968,
+    "term_label": "第 91 届国会",
+    "head_of_govt": "理查德·尼克松",
+    "head_party_id": "US_GOP",
+    "coalition_party_ids": [
+      "US_GOP"
+    ],
+    "status": "divided",
+    "status_zh": "分立政府",
+    "ev_or_margin": "301–191–46 EV",
+    "note": "尼克松“南方策略”+ 华莱士分票，新政联盟正式瓦解",
+    "source_id": "house_clerk_divisions"
+  },
+  {
+    "election_id": "US-1970-MID",
+    "year": 1970,
+    "term_label": "第 92 届国会",
+    "head_of_govt": "理查德·尼克松",
+    "head_party_id": "US_GOP",
+    "coalition_party_ids": [
+      "US_GOP"
+    ],
+    "status": "divided",
+    "status_zh": "分立政府",
+    "ev_or_margin": "-12 众 / +2 参",
+    "note": "分立政府拉锯，两党议会基本稳固",
+    "source_id": "house_clerk_divisions"
+  },
+  {
+    "election_id": "US-1972-PRES",
+    "year": 1972,
+    "term_label": "第 93 届国会",
+    "head_of_govt": "理查德·尼克松",
+    "head_party_id": "US_GOP",
+    "coalition_party_ids": [
+      "US_GOP"
+    ],
+    "status": "divided",
+    "status_zh": "分立政府",
+    "ev_or_margin": "520–17 EV",
+    "note": "McGovern–Fraser 初选改革首次大选实战；尼克松压倒性连任",
+    "source_id": "house_clerk_divisions"
+  },
+  {
+    "election_id": "US-1974-MID",
+    "year": 1974,
+    "term_label": "第 94 届国会",
+    "head_of_govt": "杰拉尔德·福特",
+    "head_party_id": "US_GOP",
+    "coalition_party_ids": [
+      "US_GOP"
+    ],
+    "status": "divided",
+    "status_zh": "分立政府",
+    "ev_or_margin": "-48 众 (-11.0%)",
+    "note": "水门事件清洗；翌年参院将阻挠议事门槛降至 60 票",
+    "source_id": "house_clerk_divisions"
+  },
+  {
+    "election_id": "US-1976-PRES",
+    "year": 1976,
+    "term_label": "第 95 届国会",
+    "head_of_govt": "吉米·卡特",
+    "head_party_id": "US_DEM",
+    "coalition_party_ids": [
+      "US_DEM"
+    ],
+    "status": "unified",
+    "status_zh": "统一政府（民主）",
+    "ev_or_margin": "297–240 EV",
+    "note": "南部浸信会卡特最后一次凭南方白人微弱优势赢下白宫",
+    "source_id": "house_clerk_divisions"
+  },
+  {
+    "election_id": "US-1978-MID",
+    "year": 1978,
+    "term_label": "第 96 届国会",
+    "head_of_govt": "吉米·卡特",
+    "head_party_id": "US_DEM",
+    "coalition_party_ids": [
+      "US_DEM"
+    ],
+    "status": "unified",
+    "status_zh": "统一政府（民主）",
+    "ev_or_margin": "-15 众",
+    "note": "加州 13 号提案掀起全国减税浪潮",
+    "source_id": "house_clerk_divisions"
+  },
+  {
+    "election_id": "US-1980-PRES",
+    "year": 1980,
+    "term_label": "第 97 届国会",
+    "head_of_govt": "罗纳德·里根",
+    "head_party_id": "US_GOP",
+    "coalition_party_ids": [
+      "US_GOP"
+    ],
+    "status": "divided",
+    "status_zh": "分立政府",
+    "ev_or_margin": "489–49 EV",
+    "note": "里根革命：白人福音派+里根民主党合流，参院 26 年来首翻红",
+    "source_id": "house_clerk_divisions"
+  },
+  {
+    "election_id": "US-1982-MID",
+    "year": 1982,
+    "term_label": "第 98 届国会",
+    "head_of_govt": "罗纳德·里根",
+    "head_party_id": "US_GOP",
+    "coalition_party_ids": [
+      "US_GOP"
+    ],
+    "status": "divided",
+    "status_zh": "分立政府",
+    "ev_or_margin": "-26 众",
+    "note": "衰退压低众院共和党席位，参院仍守红",
+    "source_id": "house_clerk_divisions"
+  },
+  {
+    "election_id": "US-1984-PRES",
+    "year": 1984,
+    "term_label": "第 99 届国会",
+    "head_of_govt": "罗纳德·里根",
+    "head_party_id": "US_GOP",
+    "coalition_party_ids": [
+      "US_GOP"
+    ],
+    "status": "divided",
+    "status_zh": "分立政府",
+    "ev_or_margin": "525–13 EV",
+    "note": "里根赢下 49 州（含宾/密/威），印证“蓝墙”尚未成型",
+    "source_id": "house_clerk_divisions"
+  },
+  {
+    "election_id": "US-1986-MID",
+    "year": 1986,
+    "term_label": "第 100 届国会",
+    "head_of_govt": "罗纳德·里根",
+    "head_party_id": "US_GOP",
+    "coalition_party_ids": [
+      "US_GOP"
+    ],
+    "status": "divided",
+    "status_zh": "分立政府",
+    "ev_or_margin": "-5 众 / -8 参",
+    "note": "民主党重夺参议院；同年签署 IRCA 移民改革法",
+    "source_id": "house_clerk_divisions"
+  },
+  {
+    "election_id": "US-1988-PRES",
+    "year": 1988,
+    "term_label": "第 101 届国会",
+    "head_of_govt": "乔治·H·W·布什",
+    "head_party_id": "US_GOP",
+    "coalition_party_ids": [
+      "US_GOP"
+    ],
+    "status": "divided",
+    "status_zh": "分立政府",
+    "ev_or_margin": "426–111 EV",
+    "note": "老布什连拿宾州与密歇根，延续白宫共和党 12 年执政",
+    "source_id": "house_clerk_divisions"
+  },
+  {
+    "election_id": "US-1990-MID",
+    "year": 1990,
+    "term_label": "第 102 届国会",
+    "head_of_govt": "乔治·H·W·布什",
+    "head_party_id": "US_GOP",
+    "coalition_party_ids": [
+      "US_GOP"
+    ],
+    "status": "divided",
+    "status_zh": "分立政府",
+    "ev_or_margin": "-8 众",
+    "note": "经济降温，桑德斯以独立身份首入众院",
+    "source_id": "house_clerk_divisions"
+  },
+  {
+    "election_id": "US-1992-PRES",
+    "year": 1992,
+    "term_label": "第 103 届国会",
+    "head_of_govt": "比尔·克林顿",
+    "head_party_id": "US_DEM",
+    "coalition_party_ids": [
+      "US_DEM"
+    ],
+    "status": "unified",
+    "status_zh": "统一政府（民主）",
+    "ev_or_margin": "370–168 EV",
+    "note": "克林顿开启 1992–2012“蓝墙”时代；佩罗第三方夺 18.9% 普选票",
+    "source_id": "house_clerk_divisions"
+  },
+  {
+    "election_id": "US-1994-MID",
+    "year": 1994,
+    "term_label": "第 104 届国会",
+    "head_of_govt": "比尔·克林顿",
+    "head_party_id": "US_DEM",
+    "coalition_party_ids": [
+      "US_DEM"
+    ],
+    "status": "divided",
+    "status_zh": "分立政府",
+    "ev_or_margin": "-54 众 (-12.4%)",
+    "note": "金里奇革命终结民主党 40 年众院垄断且南方席位首翻红",
+    "source_id": "house_clerk_divisions"
+  },
+  {
+    "election_id": "US-1996-PRES",
+    "year": 1996,
+    "term_label": "第 105 届国会",
+    "head_of_govt": "比尔·克林顿",
+    "head_party_id": "US_DEM",
+    "coalition_party_ids": [
+      "US_DEM"
+    ],
+    "status": "divided",
+    "status_zh": "分立政府",
+    "ev_or_margin": "379–159 EV",
+    "note": "克林顿连任对垒共和党国会，福利改革与预算平衡达成",
+    "source_id": "house_clerk_divisions"
+  },
+  {
+    "election_id": "US-1998-MID",
+    "year": 1998,
+    "term_label": "第 106 届国会",
+    "head_of_govt": "比尔·克林顿",
+    "head_party_id": "US_DEM",
+    "coalition_party_ids": [
+      "US_DEM"
+    ],
+    "status": "divided",
+    "status_zh": "分立政府",
+    "ev_or_margin": "+4 众",
+    "note": "弹劾案反噬共和党，金里奇辞职",
+    "source_id": "house_clerk_divisions"
+  },
+  {
+    "election_id": "US-2000-PRES",
+    "year": 2000,
+    "term_label": "第 107 届国会",
+    "head_of_govt": "乔治·W·布什",
+    "head_party_id": "US_GOP",
+    "coalition_party_ids": [
+      "US_GOP"
+    ],
+    "status": "unified_tie",
+    "status_zh": "统一政府*（副总统破平）",
+    "ev_or_margin": "271–266 EV",
+    "note": "佛州重计最高法裁决；红蓝固定电视配色自此定型",
+    "source_id": "house_clerk_divisions"
+  },
+  {
+    "election_id": "US-2002-MID",
+    "year": 2002,
+    "term_label": "第 108 届国会",
+    "head_of_govt": "乔治·W·布什",
+    "head_party_id": "US_GOP",
+    "coalition_party_ids": [
+      "US_GOP"
+    ],
+    "status": "unified",
+    "status_zh": "统一政府（共和）",
+    "ev_or_margin": "+8 众 / +2 参",
+    "note": "9·11 后共和党重夺参院并扩大众院优势",
+    "source_id": "house_clerk_divisions"
+  },
+  {
+    "election_id": "US-2004-PRES",
+    "year": 2004,
+    "term_label": "第 109 届国会",
+    "head_of_govt": "乔治·W·布什",
+    "head_party_id": "US_GOP",
+    "coalition_party_ids": [
+      "US_GOP"
+    ],
+    "status": "unified",
+    "status_zh": "统一政府（共和）",
+    "ev_or_margin": "286–251 EV",
+    "note": "福音派文化动员助小布什连任并扩两院多数",
+    "source_id": "house_clerk_divisions"
+  },
+  {
+    "election_id": "US-2006-MID",
+    "year": 2006,
+    "term_label": "第 110 届国会",
+    "head_of_govt": "乔治·W·布什",
+    "head_party_id": "US_GOP",
+    "coalition_party_ids": [
+      "US_GOP"
+    ],
+    "status": "divided",
+    "status_zh": "分立政府",
+    "ev_or_margin": "-30 众 / -6 参",
+    "note": "民主党夺回两院，佩洛西任众院议长、哈里·里德任参院多数党领袖",
+    "source_id": "house_clerk_divisions"
+  },
+  {
+    "election_id": "US-2008-PRES",
+    "year": 2008,
+    "term_label": "第 111 届国会",
+    "head_of_govt": "巴拉克·奥巴马",
+    "head_party_id": "US_DEM",
+    "coalition_party_ids": [
+      "US_DEM"
+    ],
+    "status": "unified",
+    "status_zh": "统一政府（民主）",
+    "ev_or_margin": "365–173 EV",
+    "note": "金融危机助奥巴马胜选；多元都市/青年联盟对抗乡村白人",
+    "source_id": "house_clerk_divisions"
+  },
+  {
+    "election_id": "US-2010-MID",
+    "year": 2010,
+    "term_label": "第 112 届国会",
+    "head_of_govt": "巴拉克·奥巴马",
+    "head_party_id": "US_DEM",
+    "coalition_party_ids": [
+      "US_DEM"
+    ],
+    "status": "divided",
+    "status_zh": "分立政府",
+    "ev_or_margin": "-63 众 (-14.5%)",
+    "note": "ACA 医改引爆茶党海啸；共和党控州议会主导 2010 选区重划",
+    "source_id": "house_clerk_divisions"
+  },
+  {
+    "election_id": "US-2012-PRES",
+    "year": 2012,
+    "term_label": "第 113 届国会",
+    "head_of_govt": "巴拉克·奥巴马",
+    "head_party_id": "US_DEM",
+    "coalition_party_ids": [
+      "US_DEM"
+    ],
+    "status": "divided",
+    "status_zh": "分立政府",
+    "ev_or_margin": "332–206 EV",
+    "note": "奥巴马凭蓝墙连任，次年民主党启动低级法官 51 票核选项",
+    "source_id": "house_clerk_divisions"
+  },
+  {
+    "election_id": "US-2014-MID",
+    "year": 2014,
+    "term_label": "第 114 届国会",
+    "head_of_govt": "巴拉克·奥巴马",
+    "head_party_id": "US_DEM",
+    "coalition_party_ids": [
+      "US_DEM"
+    ],
+    "status": "divided",
+    "status_zh": "分立政府",
+    "ev_or_margin": "-13 众 / -9 参",
+    "note": "共和党大夺参院 9 席掌控两院，全面冻结奥巴马提名",
+    "source_id": "house_clerk_divisions"
+  },
+  {
+    "election_id": "US-2016-PRES",
+    "year": 2016,
+    "term_label": "第 115 届国会",
+    "head_of_govt": "唐纳德·特朗普",
+    "head_party_id": "US_GOP",
+    "coalition_party_ids": [
+      "US_GOP"
+    ],
+    "status": "unified",
+    "status_zh": "统一政府（共和）",
+    "ev_or_margin": "304–227 EV",
+    "note": "铁锈带 1992–2012 蓝墙宾/密/威塌陷，学历分化主导政局",
+    "source_id": "house_clerk_divisions"
+  },
+  {
+    "election_id": "US-2018-MID",
+    "year": 2018,
+    "term_label": "第 116 届国会",
+    "head_of_govt": "唐纳德·特朗普",
+    "head_party_id": "US_GOP",
+    "coalition_party_ids": [
+      "US_GOP"
+    ],
+    "status": "divided",
+    "status_zh": "分立政府",
+    "ev_or_margin": "-41 众 (-9.4%)",
+    "note": "大都市高学历郊区大幅倒向民主党，众院翻蓝",
+    "source_id": "house_clerk_divisions"
+  },
+  {
+    "election_id": "US-2020-PRES",
+    "year": 2020,
+    "term_label": "第 117 届国会",
+    "head_of_govt": "乔·拜登",
+    "head_party_id": "US_DEM",
+    "coalition_party_ids": [
+      "US_DEM"
+    ],
+    "status": "unified_tie",
+    "status_zh": "统一政府*（副总统破平）",
+    "ev_or_margin": "306–232 EV",
+    "note": "疫情高投票率重夺铁锈带；郊区与拉丁裔开始反向分化",
+    "source_id": "house_clerk_divisions"
+  },
+  {
+    "election_id": "US-2022-MID",
+    "year": 2022,
+    "term_label": "第 118 届国会",
+    "head_of_govt": "乔·拜登",
+    "head_party_id": "US_DEM",
+    "coalition_party_ids": [
+      "US_DEM"
+    ],
+    "status": "divided",
+    "status_zh": "分立政府",
+    "ev_or_margin": "-9 众 (-2.1%)",
+    "note": "Dobbs 堕胎判例对冲通胀冲击，创近百年罕见小幅中期失分",
+    "source_id": "house_clerk_divisions"
+  },
+  {
+    "election_id": "US-2024-PRES",
+    "year": 2024,
+    "term_label": "第 119 届国会",
+    "head_of_govt": "唐纳德·特朗普",
+    "head_party_id": "US_GOP",
+    "coalition_party_ids": [
+      "US_GOP"
+    ],
+    "status": "unified",
+    "status_zh": "统一政府（共和）",
+    "ev_or_margin": "312–226 EV",
+    "note": "通胀与边境驱动工薪与部分拉丁裔右移，特朗普重返白宫",
+    "source_id": "ballotpedia_2026"
+  },
+  {
+    "election_id": "US-2026-MID",
+    "year": 2026,
+    "term_label": "第 120 届国会",
+    "head_of_govt": "唐纳德·特朗普",
+    "head_party_id": "US_GOP",
+    "coalition_party_ids": [
+      "US_GOP"
+    ],
+    "status": "divided",
+    "status_zh": "分立政府",
+    "ev_or_margin": "-47 众* / -9 参",
+    "note": "两院翻盘但参院未及 60 票；众院按比例并列战后第六大波幅（42 次全量并列 #15）、参院 -9 追平 1958 后最大失分（LA-05/06 两席 12/12 决选）",
+    "source_id": "ballotpedia_2026"
+  }
+]

@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>美国政治图册（v3.1 地质地层交互图鉴）</title>
+<style>
+:root {
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --card-alt: #f1f5f9;
+  --fg: #0f172a;
+  --muted: #475569;
+  --border: #e2e8f0;
+  --dem: #2563eb;
+  --dem-soft: rgba(37,99,235,0.12);
+  --gop: #dc2626;
+  --gop-soft: rgba(220,38,38,0.12);
+  --amber: #d97706;
+  --purple: #7c3aed;
+  --emerald: #059669;
+  --shadow: 0 2px 10px rgba(15,23,42,0.06);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b1120;
+    --card: #111827;
+    --card-alt: #1e293b;
+    --fg: #f1f5f9;
+    --muted: #94a3b8;
+    --border: #334155;
+    --dem-soft: rgba(59,130,246,0.18);
+    --gop-soft: rgba(239,68,68,0.18);
+    --shadow: 0 2px 12px rgba(0,0,0,0.4);
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0b1120;
+  --card: #111827;
+  --card-alt: #1e293b;
+  --fg: #f1f5f9;
+  --muted: #94a3b8;
+  --border: #334155;
+  --dem-soft: rgba(59,130,246,0.18);
+  --gop-soft: rgba(239,68,68,0.18);
+  --shadow: 0 2px 12px rgba(0,0,0,0.4);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 18px 16px 48px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg); color: var(--fg); line-height: 1.55;
+}
+.wrap { max-width: 1120px; margin: 0 auto; }
+header.hero {
+  background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+  padding: 20px 22px; box-shadow: var(--shadow); margin-bottom: 14px;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px;
+}
+header.hero h1 { margin: 0 0 6px; font-size: 22px; letter-spacing: -0.01em; }
+.sub { font-size: 12.5px; color: var(--muted); }
+.btn-group { display: flex; gap: 8px; flex-wrap: wrap; }
+button.pill {
+  background: var(--card-alt); color: var(--fg); border: 1px solid var(--border);
+  border-radius: 999px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-weight: 600;
+}
+button.pill.active { background: var(--dem); color: #fff; border-color: var(--dem); }
+.strata-bar {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 16px;
+}
+.strata-pill {
+  background: var(--card); border: 1px solid var(--border); border-top: 4px solid var(--dem);
+  border-radius: 10px; padding: 9px 11px; cursor: pointer; text-decoration: none; color: inherit;
+  transition: transform .12s;
+}
+.strata-pill:hover { transform: translateY(-2px); }
+.strata-pill b { font-size: 12.5px; display: block; }
+.strata-pill span { font-size: 11px; color: var(--muted); }
+section.panel {
+  background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+  padding: 18px 20px; margin-bottom: 16px; box-shadow: var(--shadow);
+}
+.panel-head {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+  gap: 8px; border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 14px;
+  cursor: pointer;
+}
+.panel-head h2 { margin: 0; font-size: 16px; display: flex; align-items: center; gap: 8px; }
+.badge {
+  font-size: 11px; padding: 2px 8px; border-radius: 999px; font-weight: 600;
+  background: var(--card-alt); color: var(--muted); border: 1px solid var(--border);
+}
+.badge.warn { background: rgba(217,119,6,0.14); color: var(--amber); border-color: rgba(217,119,6,0.35); }
+.panel.collapsed .panel-body { display: none; }
+.note-box {
+  background: var(--card-alt); border-left: 3px solid var(--dem); padding: 9px 12px;
+  border-radius: 6px; font-size: 12px; color: var(--muted); margin: 10px 0 14px;
+}
+.era-track {
+  position: relative; height: 58px; background: var(--card-alt); border-radius: 10px;
+  border: 1px solid var(--border); overflow: hidden; margin-bottom: 10px;
+}
+.era-seg {
+  position: absolute; top: 4px; bottom: 4px; border-radius: 6px; padding: 5px 6px;
+  color: #fff; font-size: 11px; cursor: pointer; overflow: hidden;
+  display: flex; flex-direction: column; justify-content: center;
+  transition: filter .15s, transform .15s;
+}
+.era-seg:hover, .era-seg.selected { filter: brightness(1.12); outline: 2px solid var(--fg); z-index: 3; }
+.era-seg.debated { background-image: repeating-linear-gradient(45deg, rgba(255,255,255,0.16) 0 6px, transparent 6px 12px); }
+.era-detail {
+  background: var(--card-alt); border: 1px solid var(--border); border-radius: 10px;
+  padding: 12px 14px; font-size: 12.5px;
+}
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.kpi {
+  background: var(--card-alt); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px;
+}
+.kpi .label { font-size: 11.5px; color: var(--muted); }
+.kpi .val { font-size: 21px; font-weight: 800; margin: 3px 0; }
+.kpi .desc { font-size: 11.5px; color: var(--muted); }
+.chart-wrap { width: 100%; overflow-x: auto; }
+svg { display: block; max-width: 100%; }
+.tooltip {
+  position: fixed; pointer-events: none; z-index: 999; display: none;
+  background: rgba(15,23,42,0.95); color: #f8fafc; padding: 9px 12px; border-radius: 8px;
+  font-size: 12px; max-width: 310px; box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+  border: 1px solid rgba(148,163,184,0.35);
+}
+.legend-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; font-size: 11.5px; }
+.legend-btn {
+  display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--card-alt); cursor: pointer; font-size: 11.5px; color: var(--fg);
+}
+.legend-btn.dim { opacity: 0.35; }
+.dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+table.mini { width: 100%; border-collapse: collapse; font-size: 12px; }
+table.mini th, table.mini td {
+  border-bottom: 1px solid var(--border); padding: 7px 8px; text-align: left; vertical-align: top;
+}
+table.mini th { background: var(--card-alt); font-weight: 700; font-size: 11.5px; }
+@media (max-width: 780px) {
+  .strata-bar { grid-template-columns: repeat(2, 1fr); }
+  .grid-2, .grid-3 { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div>
+      <h1>🇺🇸 美国政治图册 · 五层地质地层交互图鉴（v3.1）</h1>
+      <div class="sub">
+        单一真源（SSOT）内联数据渲染 · 脱离宿主独立可用 · 1792–2026 百年政党体系 + 1932–2026 全量 48 届国会 + 1862–2026 全量 42 次中期序列 · 核验日 2026-12-10
+      </div>
+    </div>
+    <div class="btn-group">
+      <button class="pill" id="themeBtn" type="button">切换亮/暗色</button>
+      <button class="pill" id="toggleAllBtn" type="button">全部展开/折叠</button>
+    </div>
+  </header>
+
+  <nav class="strata-bar">
+    <a class="strata-pill" href="#sec-eras" style="border-top-color:#0f766e"><b>L0 / L2 政党体系</b><span>百年级 / 大重组级 · 1792–2026</span></a>
+    <a class="strata-pill" href="#sec-pendulum" style="border-top-color:#2563eb"><b>L2 执政钟摆</b><span>1932–2026 两年一格真比例轴</span></a>
+    <a class="strata-pill" href="#sec-midterms" style="border-top-color:#dc2626"><b>L2 全量中期失分</b><span>1862–2026 42 次占比排名</span></a>
+    <a class="strata-pill" href="#sec-shifts" style="border-top-color:#7c3aed"><b>L2 七条换边坡度</b><span>含天主教与性别鸿沟</span></a>
+    <a class="strata-pill" href="#sec-factions" style="border-top-color:#d97706"><b>L3 派系族谱 + L4</b><span>11 派系自动流图 + 2026 切片</span></a>
+  </nav>
+
+  <!-- 1. Party Systems Timeline -->
+  <section class="panel" id="sec-eras">
+    <div class="panel-head">
+      <h2>L2 · 七大政党体系真实时间带（1792–2026）<span class="badge">大重组级 · 点选时代联动下方钟摆图</span></h2>
+      <span class="badge warn">红=共和 / 蓝=民主自 2000 年才定型；斜纹=起点或分期存疑</span>
+    </div>
+    <div class="panel-body">
+      <div class="era-track" id="eraTrack"></div>
+      <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin:-4px 2px 10px">
+        <span>1792</span><span>1824–28 空档</span><span>1854–56 过渡</span><span>1896</span><span>1932</span><span>1968</span><span>2016</span><span>2026</span>
+      </div>
+      <div class="era-detail" id="eraDetail"></div>
+    </div>
+  </section>
+
+  <!-- 2. True-Year-Scale Biennial Congress Pendulum -->
+  <section class="panel" id="sec-pendulum">
+    <div class="panel-head">
+      <h2>L2 · 1932–2026 连续 48 届国会执政钟摆图（真实年份横轴，两年一点）<span class="badge">House Clerk &amp; Senate Hist T1</span></h2>
+      <div class="btn-group" onclick="event.stopPropagation()">
+        <button class="pill active" data-chamber="house" id="btnPendHouse">众议院（435 席）</button>
+        <button class="pill" data-chamber="senate" id="btnPendSenate">参议院（含 60 / 67 票红线）</button>
+      </div>
+    </div>
+    <div class="panel-body">
+      <div class="note-box">
+        横轴严格按真实年份两年一格排列（完整呈现 1947–49、1953–55 及 1995–2007 共和党众院多数期，不再跳年误导）。顶部细条代表白宫总统党派；悬停任意柱条查看完整席位与历史事件。
+      </div>
+      <div class="chart-wrap"><svg id="pendulumSvg" viewBox="0 0 1040 270"></svg></div>
+    </div>
+  </section>
+
+  <!-- 3. Full 42-Midterm Swing Series -->
+  <section class="panel" id="sec-midterms">
+    <div class="panel-head">
+      <h2>L2 · 1862–2026 全量 42 次中期选举执政党净变动（无抽样偏差）<span class="badge">UCSB APP + Ballotpedia 2026</span></h2>
+      <div class="btn-group" onclick="event.stopPropagation()">
+        <button class="pill active" id="btnMidPct">按占当届众院比例（%）</button>
+        <button class="pill" id="btnMidRaw">按众院原始席位</button>
+        <button class="pill" id="btnMidSen">按参议院席位变动</button>
+      </div>
+    </div>
+    <div class="panel-body">
+      <div class="note-box" id="midtermNote">
+        全量 42 次中期选举中，1894（-125 / 357 席 = -35.0%）为历史极值；<strong>2026 众院 -47 席（-10.8%，当选口径）在 42 次全量中并列 #15、二战后 21 次中并列 #6</strong>；真正历史级异常在<strong>参院 -9 席（全量并列 #3，追平 1958 后最大执政党失分）</strong>。
+      </div>
+      <div class="chart-wrap"><svg id="midtermSvg" viewBox="0 0 1040 265"></svg></div>
+    </div>
+  </section>
+
+  <!-- 4. 7 Voter Realignment Lines Slopegraph -->
+  <section class="panel" id="sec-shifts">
+    <div class="panel-head">
+      <h2>L2 · 七条百年选民换边轨迹图（含天主教徒与性别鸿沟）<span class="badge">Pew / Key / Balmer / Schickler</span></h2>
+      <span class="badge">点击图例高亮单条换边线</span>
+    </div>
+    <div class="panel-body">
+      <div class="legend-row" id="shiftLegend"></div>
+      <div class="chart-wrap"><svg id="shiftSvg" viewBox="0 0 1040 285"></svg></div>
+    </div>
+  </section>
+
+  <!-- 5. Data-Driven 11-Faction Genealogy Sankey -->
+  <section class="panel" id="sec-factions">
+    <div class="panel-head">
+      <h2>L3 · 两党十一支派系跨时代族谱流向图（由 factions.json 自动生成）<span class="badge">半衰期 3–5 年 · 悬停高亮血缘</span></h2>
+    </div>
+    <div class="panel-body">
+      <div class="chart-wrap"><svg id="sankeySvg" viewBox="0 0 1040 430"></svg></div>
+    </div>
+  </section>
+
+  <!-- 6. L1 Veto Points + L4 2026 Slice -->
+  <section class="panel" id="sec-l4">
+    <div class="panel-head">
+      <h2>L1 否决点骨架叠层 &amp; L4 · 2026 中期独立切片（可插拔层）<span class="badge warn">换届仅替换此层</span></h2>
+    </div>
+    <div class="panel-body">
+      <div class="grid-3" id="l4Kpis" style="margin-bottom:14px"></div>
+      <div class="grid-2">
+        <div>
+          <h3 style="margin:4px 0 8px;font-size:14px">参议院 9 席逐席翻盘清单（53:47 → 56:44）</h3>
+          <table class="mini" id="senFlipTbl"></table>
+        </div>
+        <div>
+          <h3 style="margin:4px 0 8px;font-size:14px">FY2025–FY2026 实际决算（CBO / MTS）与 L1 门槛</h3>
+          <table class="mini" id="budgetTbl"></table>
+          <div class="note-box" id="budgetNote" style="margin-top:10px"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="tooltip" id="tip"></div>
+
+<script id="atlas-data" type="application/json">{"country": {"iso": "US", "atlas_code": "ATLAS-01-US", "name_zh": "美国", "name_en": "United States", "spec_version": "v3.1", "last_verified": "2026-12-10", "latest_slice": {"id": "US-2026-midterm", "file": "slices/US-2026-midterm.md", "chapter_mirror": "US/06-2026中期切片与追踪台账.md", "election_id": "US-2026-MID", "label": "2026 年中期选举（第 120 届国会）"}, "regime_type": "federal_presidential", "chambers": [{"id": "house", "name_zh": "众议院", "total": 435, "majority": 218, "supermajority": 290, "term_years": 2}, {"id": "senate", "name_zh": "参议院", "total": 100, "majority": 51, "filibuster": 60, "supermajority": 67, "term_years": 6}], "veto_points": [{"mechanism": "选举人团", "total": "538 票 / 4 年", "threshold": "270 票", "impact": "48 州+DC 赢者通吃（仅缅因、内布拉斯加按选区分票），逼资源集中 6–8 个摇摆州"}, {"mechanism": "众议院", "total": "435 席 / 2 年全选", "threshold": "218 席", "impact": "掌握税收与拨款首发权、传票调查权与弹劾发起权；每 10 年按普查重配"}, {"mechanism": "参院简单多数", "total": "100 席 / 6 年（2 年选 1/3）", "threshold": "51 票", "impact": "每州 2 席放大小州权重（50 平由副总统破局）；决定法官/内阁确认与预算调解"}, {"mechanism": "参院阻挠议事", "total": "100 席", "threshold": "60 票", "impact": "终止辩论（Cloture）门槛，常规联邦新法的真正生死线；41 票即可拖死立法"}, {"mechanism": "推翻否决 / 弹劾", "total": "众 435 / 参 100", "threshold": "众 290 / 参 67", "impact": "两院均须 2/3；分立政府下几乎不可能凑齐，历史上总统弹劾定罪从未成功"}, {"mechanism": "宪法修正案", "total": "国会 + 50 州", "threshold": "两院 2/3 + 38 州", "impact": "修宪极难，迫使宪法演化高度依赖最高法院释宪"}], "budget_actuals": {"source_ids": ["cbo_mbr_fy26", "treasury_mts_fy26"], "note": "净利息支出已于 FY2024 首次超过国防支出（非 FY2026 首次）；以下采用 CBO 月度预算回顾与财政部 MTS 实际执行数。", "years": [{"fy": "FY2025（实际）", "outlays_t": 7.01, "revenues_t": 5.23, "deficit_t": 1.775, "deficit_gdp_pct": 5.8, "net_interest_b": 970, "defense_b": 893, "public_debt_gdp_pct": 98.0}, {"fy": "FY2026（实际）", "outlays_t": 7.396, "revenues_t": 5.4, "deficit_t": 1.993, "deficit_gdp_pct": 6.2, "net_interest_b": 1050, "defense_b": 950, "public_debt_gdp_pct": 100.0}], "structural_shares": [{"item": "法定强制支出（Mandatory）", "share": "约 60%", "note": "社保与 Medicare/Medicaid/ACA 依永久法律自动拨付，无需国会年审"}, {"item": "国债净利息（Net Interest）", "share": "约 14%（FY2024 起超国防）", "note": "FY2025 达 $970B，FY2026 突破 $1.0T–$1.1T，受高利率与债务存量双挤压"}, {"item": "国防可裁量（Defense）", "share": "约 12%–13%", "note": "FY2025 约 $893B，FY2026 扩至 $950B+，受军工选区就业与两党鹰派托底"}, {"item": "非国防可裁量（Nondefense）", "share": "约 13%–14%", "note": "全部联邦民事部委、科研、基建与外交挤于此；历次政府关门实质仅切此余量"}]}, "midterm_2026_summary": {"date": "2026-11-03", "turnout_millions": 124.3, "house_dem": 260, "house_gop": 173, "house_pending": 2, "house_pending_detail": "路易斯安那州第 5、第 6 选区（丛林初选未过半，12 月 12 日决选）", "house_gop_change_elected_basis": -47, "house_dem_change_elected_basis": 45, "house_gop_change_seated_basis": -45, "house_dem_change_seated_basis": 46, "senate_dem_caucus": 56, "senate_gop": 44, "senate_dem_gain": 9, "governors_dem": 30, "governors_gop": 20, "state_chambers_flipped_dem": 12, "senate_flips": [{"state": "缅因（ME）", "incumbent": "Susan Collins (R)", "winner": "Troy Jackson (D)", "type": "常规换届", "note": "终结柯林斯近 30 年参议员生涯"}, {"state": "北卡罗来纳（NC）", "incumbent": "Thom Tillis (R，退休)", "winner": "Roy Cooper (D)", "type": "空缺席位", "note": "前民主党州长库珀击败迈克尔·沃特利"}, {"state": "艾奥瓦（IA）", "incumbent": "Joni Ernst (R)", "winner": "民主党候选人 (D)", "type": "常规换届", "note": "中西部农业州在关税与通胀承压下翻蓝"}, {"state": "俄亥俄（OH）", "incumbent": "Jon Husted (R，任命)", "winner": "Sherrod Brown (D)", "type": "特别选举", "note": "万斯出任副总统留下的空缺，谢罗德·布朗重返参院"}, {"state": "阿拉斯加（AK）", "incumbent": "Dan Sullivan (R)", "winner": "Mary Peltola (D)", "type": "常规换届", "note": "RCV 排序选制下前众议员佩尔托拉翻盘"}, {"state": "德克萨斯（TX）", "incumbent": "共和党席位 (R)", "winner": "James Talarico (D)", "type": "常规换届", "note": "2026 最大冷门之一，南方民粹民主党路线代表样本"}, {"state": "南卡罗来纳（SC）", "incumbent": "共和党席位 (R)", "winner": "Annie Andrews (D)", "type": "常规换届", "note": "深红州爆冷翻盘（医疗/地方民生动员）"}, {"state": "堪萨斯（KS）", "incumbent": "Roger Marshall (R)", "winner": "Adam Hamilton (D)", "type": "常规换届", "note": "大平原红州受农业关税与医保议题反噬爆冷"}, {"state": "密西西比（MS）", "incumbent": "共和党席位 (R)", "winner": "民主党候选人 (D)", "type": "常规换届", "note": "深南高非裔占比州在超高动员下压线翻蓝（Ballotpedia/PBS 计入 9 席翻盘总账）"}], "senate_notable_hold": "内布拉斯加（NE）：无党籍反建制候选人 Dan Osborn 虽获高度关注，最终由共和党守住席位。", "source_ids": ["ballotpedia_2026", "ap_2026_midterm", "pbs_2026_senate"]}}, "eras": [{"id": "ps1", "order": 1, "name": "第一政党体系", "span": "1792–1824", "start": 1792, "end": 1824, "cleavage": "联邦党（东北金融商业与强联邦）vs 民主共和党（南方种植园与州权农业）", "anchors": ["汉密尔顿", "杰斐逊", "1800 和平交权"], "consensus_status": "consensus", "consensus_note": "学界共识", "source_ids": ["ucsb_app_midterm", "senate_hist_divisions"]}, {"id": "ps2", "order": 2, "name": "第二政党体系", "span": "1828–1854", "start": 1828, "end": 1854, "cleavage": "杰克逊民主党（白人男性普选、反中央银行）vs 辉格党（商业基建与温和联邦）", "anchors": ["安德鲁·杰克逊", "亨利·克莱", "奴隶制西扩撕裂"], "consensus_status": "consensus", "consensus_note": "学界共识", "source_ids": ["ucsb_app_midterm", "senate_hist_divisions"]}, {"id": "ps3", "order": 3, "name": "第三政党体系", "span": "1856–1896", "start": 1856, "end": 1896, "cleavage": "北方反奴/工业共和党 vs 南方重建后“铁南方”民主党 + 城市移民机器", "anchors": ["林肯 1860", "内战与第 13–15 修正案", "1877 妥协与吉姆·克劳"], "consensus_status": "consensus", "consensus_note": "学界共识", "source_ids": ["us_constitution", "key_1949", "senate_hist_divisions"]}, {"id": "ps4", "order": 4, "name": "第四政党体系", "span": "1896–1932", "start": 1896, "end": 1932, "cleavage": "麦金莱高关税工业共和党主导 vs 农业民粹民主党；进步主义跨党兴起", "anchors": ["1896 麦金莱", "老罗斯福", "1913 参院直选", "1924 移民配额法"], "consensus_status": "consensus", "consensus_note": "学界共识", "source_ids": ["house_clerk_divisions", "immigration_acts"]}, {"id": "ps5", "order": 5, "name": "第五政党体系", "span": "1932–1968", "start": 1932, "end": 1968, "cleavage": "罗斯福新政大联盟（北方劳工 + 非裔 + 城市天主教/犹太移民 + 南方白人）主导联邦", "anchors": ["FDR 1932", "社保与工会法", "1964/65 民权与投票权法"], "consensus_status": "consensus", "consensus_note": "学界共识", "source_ids": ["schickler_2016", "brookings_vsc"]}, {"id": "ps6", "order": 6, "name": "第六政党体系", "span": "1968/1980–2016", "start": 1968, "end": 2016, "cleavage": "南方翻红 + 基督教右翼 + 供给侧减税（共和党）vs 民权/都市/多元福利联盟（民主党）", "anchors": ["1968 南方策略", "1972 初选改革", "1980 里根联盟", "1994 金里奇革命"], "consensus_status": "debated_start", "consensus_note": "学界存疑（起点存在 1964/1968/1980/1994 争议；参见 Mayhew 2002 对重组范式的批评）", "source_ids": ["carmines_stimson_1989", "mayhew_2002", "grossmann_hopkins_2016"]}, {"id": "ps7", "order": 7, "name": "第七政党体系（拟议）", "span": "2016–至今", "start": 2016, "end": 2026, "cleavage": "学历与城乡大重组：非大学学历/农村/部分蓝领与拉丁裔右移 vs 高学历/大都市郊区左移", "anchors": ["2016 蓝墙塌陷", "2022 Dobbs 案", "2024 阶层与族裔摆动"], "consensus_status": "proposed", "consensus_note": "学界存疑（部分学者视作第六体系城乡/文化极化的延续；单次中期选举不构成时代锚点）", "source_ids": ["mayhew_2002", "pew_validated"]}], "events": {"realignment_cards": [{"id": "R1", "year": "1865–1877", "title": "内战、重建与 1877 年妥协", "trigger": "南北战争结束、第 13–15 修正案废奴赋权后，1876 年争议大选海斯以撤出南方联邦驻军换取入主白宫。", "who_flipped": "南方白人彻底锁定反共和党立场，形成持续近百年的“民主党铁南方（Solid South）”；非裔与自由民长期支持“林肯之党”共和党。", "rule_changed": "南方各州通过人头税、识字测试与吉姆·克劳法剥夺黑人投票权，同时靠废除五分之三折算后的“全人口普查”套取超额众院席位与选举人票。", "legacy": "奠定美国百年种族政治主轴与“弱地方福利 + 强教会/族裔控制”的南方底色（V. O. Key 1949）。", "source_ids": ["us_constitution", "key_1949", "senate_hist_divisions"]}, {"id": "R2", "year": "1932–1936", "title": "大萧条与罗斯福新政联盟", "trigger": "1929 年经济大崩溃与胡佛放任应对失灵，1932 年 FDR 以 472:59 选举人票横扫白宫。", "who_flipped": "北方产业工人、天主教/犹太新移民，以及原本支持共和党的非裔选民在 1936 年大规模转向民主党，与南方白人组成庞大但内在矛盾的执政多数（Schickler 2016）。", "rule_changed": "联邦政府通过《社会保障法》《全国劳工关系法》建立现代福利与监管国家；1935 年 Humphrey's Executor 确立独立监管机构抗总统免职保护（直至 2026 年被推翻）。", "legacy": "确立至今约占预算 60% 的法定强制支出盘子，同时埋下“北方民权派 vs 南方隔离派”同处一党的结构性引信。", "source_ids": ["schickler_2016", "brookings_vsc", "scotus_archive"]}, {"id": "R3", "year": "1964–1972", "title": "民权法、南方大翻转与初选制度革命", "trigger": "约翰逊签署 1964《民权法案》、1965《投票权法》与《哈特-塞勒移民法》；1968 年芝加哥民主党大会冲突倒逼 1972 年 McGovern–Fraser 改革。", "who_flipped": "非裔选民固化为 85%–90% 民主党铁票；深南白人保守派自 1964 戈德华特夺深南五州、1968 尼克松“南方策略”与华莱士分票起持续脱离民主党，最终在 1994 年完成国会翻红（Carmines & Stimson 1989）。", "rule_changed": "两党提名权从“党魁密室”移交给党内初选选民（1972）；1965 移民法废除 1924 年确立的欧洲来源国配额，重塑此后 60 年亚裔与拉丁裔选民结构。", "legacy": "消除两党内部意识形态重叠（东北自由派共和党人与南方保守派民主党人逐步绝迹），为当代初选极化奠定制度基础。", "source_ids": ["carmines_stimson_1989", "immigration_acts", "brookings_vsc"]}, {"id": "R4", "year": "1980–1994", "title": "里根联盟与 1994 年金里奇国会革命", "trigger": "1970 年代滞胀、1973 Roe v. Wade 与 IRS 审查宗教隔离学校免税资格（Balmer 2014）共同激活基督教右翼；1994 年克林顿医改受挫，金里奇凭《美利坚契约》终结民主党 40 年众院垄断。", "who_flipped": "1976 年曾投卡特的白人福音派彻底倒向共和党；北方蓝领出现“里根民主党”松动；1994 年南方众议院席位首次变为共和党多数；性别鸿沟自 1980 年起定型。", "rule_changed": "金里奇集权众院议长室、削弱资深委员会主席并开启全国化零和党争；此后 2006 年第 110 届国会（众院议长佩洛西、参院多数党领袖哈里·里德）与 2010 年后麦康奈尔进一步将高党纪对抗常态化。", "legacy": "形成“减税去监管 + 文化保守 + 强国会阻击”的当代共和党骨架，并开启持续逾 30 年的分立政府拉锯（Grossmann & Hopkins 2016）。", "source_ids": ["brookings_vsc", "balmer_2014", "grossmann_hopkins_2016", "senate_hist_divisions"]}, {"id": "R5", "year": "2016–至今", "title": "学历与城乡大重组（民粹化与郊区反转）", "trigger": "2008 金融危机后铁锈带去工业化与阿片危机、2010 Citizens United 放开资本投放、2016 特朗普击穿 1992–2012 维持二十年的五大湖“蓝墙”。", "who_flipped": "无大学学历白人及部分工薪拉丁裔/男性选民显著右移；高学历大都市郊区（传统中右票仓）大幅左移，并在 2018 与 2022（Dobbs 案后）成为民主党韧性支柱。", "rule_changed": "2013/2017 参院两次“核选项”取消司法与最高法 60 票门槛；2019 Rucho 案放开党派杰利蝾螈；2022 Dobbs 案退回堕胎权；2025–2026 德州/加州 50 号提案打破十年一划传统开启中期划区战。", "legacy": "两党选民按“学历 + 城乡 + 文化认同”深度对齐，传统温和派式微，国会与最高法进入高烈度拉锯；是否构成独立第七体系仍存学界争论（Mayhew 2002 视角）。", "source_ids": ["pew_validated", "scotus_archive", "mayhew_2002", "pbs_2026_senate"]}], "institutional_milestones": [{"year": 1803, "event": "Marbury v. Madison", "docket_or_ref": "5 U.S. 137", "effect": "确立最高法院违宪审查权，使九名终身大法官成为宪法动态解释引擎", "source_ids": ["scotus_archive"]}, {"year": 1913, "event": "第 17 宪法修正案", "docket_or_ref": "U.S. Const. Amend. XVII", "effect": "参议员由州议会推选改为全州直选，扩大民意权重", "source_ids": ["us_constitution"]}, {"year": 1924, "event": "《约翰逊-里德移民法》", "docket_or_ref": "Pub. L. 68-139", "effect": "建立严苛欧洲国别配额并几乎冻结亚欧非新移民，塑造 1924–1965 人口底盘", "source_ids": ["immigration_acts"]}, {"year": 1965, "event": "《投票权法》与《哈特-塞勒移民法》", "docket_or_ref": "Pub. L. 89-110 / 89-236", "effect": "联邦介入扫除南方黑人投票障碍；废除 1924 国别配额重塑 60 年族裔版图", "source_ids": ["immigration_acts", "carmines_stimson_1989"]}, {"year": 1972, "event": "McGovern–Fraser 改革", "docket_or_ref": "DNC Commission (1971)", "effect": "党内初选取代党魁密室提名，种下当代低投票率初选极化机制", "source_ids": ["brookings_vsc"]}, {"year": 1975, "event": "参院阻挠议事门槛调整", "docket_or_ref": "Senate Rule XXII", "effect": "终止辩论（Cloture）门槛从 2/3（67 票）降至 3/5（60 票），反致阻挠常态化", "source_ids": ["senate_hist_divisions"]}, {"year": 1976, "event": "Buckley v. Valeo", "docket_or_ref": "424 U.S. 1", "effect": "将政治竞选支出视作第一修正案言论保护，限直接捐款、放开独立支出", "source_ids": ["scotus_archive"]}, {"year": 1986, "event": "《移民改革与控制法》（IRCA）", "docket_or_ref": "Pub. L. 99-603", "effect": "里根签署特赦约 300 万无证移民并设雇主罚则，成为最后一次跨党全面移民立法", "source_ids": ["immigration_acts"]}, {"year": 2010, "event": "Citizens United v. FEC", "docket_or_ref": "558 U.S. 310", "effect": "允许企业与工会无上限投入独立竞选支出，催生 Super PAC 时代", "source_ids": ["scotus_archive"]}, {"year": 2013, "event": "Shelby County 案 & 首次核选项", "docket_or_ref": "570 U.S. 529", "effect": "架空《投票权法》第 5 条事前审查；民主党取消低级联邦法官确认 60 票门槛", "source_ids": ["scotus_archive", "senate_hist_divisions"]}, {"year": 2016, "event": "McDonnell v. United States", "docket_or_ref": "579 U.S. 550 (8–0)", "effect": "大幅窄化受贿罪“官方行为”定义，牵线会面不构成刑事受贿", "source_ids": ["scotus_archive"]}, {"year": 2017, "event": "参院最高法核选项", "docket_or_ref": "Senate Precedent (2017)", "effect": "共和党将最高法院大法官确认门槛降至 51 票简单多数，塑造 6:3 格局", "source_ids": ["senate_hist_divisions"]}, {"year": 2019, "event": "Rucho v. Common Cause", "docket_or_ref": "588 U.S. 684 (5–4)", "effect": "裁定党派性杰利蝾螈属政治问题，联邦法院全面退出干预", "source_ids": ["scotus_archive"]}, {"year": 2022, "event": "Dobbs v. Jackson", "docket_or_ref": "597 U.S. 215 (6–3)", "effect": "推翻 1973 Roe v. Wade，堕胎权回归 50 州立法并成为持续动员引擎", "source_ids": ["scotus_archive"]}, {"year": 2026, "event": "Learning Resources v. Trump（IEEPA 关税案）", "docket_or_ref": "Nos. 24-1287 & 25-250 (2026-02-20, 6–3)", "effect": "罗伯茨主笔裁定 IEEPA 未授权总统单边普征全球关税，划定紧急经济权边界", "source_ids": ["scotus_ieepa_2026"]}, {"year": 2026, "event": "Louisiana v. Callais（VRA §2 划区案）", "docket_or_ref": "No. 24-109 (2026-04-29, 6–3)", "effect": "阿利托主笔推翻路易斯安那 SB 8 选区图，进一步收窄《投票权法》第 2 条强制增划少数族裔选区要求", "source_ids": ["scotus_callais_2026"]}, {"year": 2026, "event": "OT2025 六月收官四案（Slaughter / Cook / Watson / NRSC）", "docket_or_ref": "Nos. 25-332, 25A312, 24-1260, 24-621 (2026-06-29/30)", "effect": "6–3 推翻 Humphrey's Executor 扩总统罢免权（Slaughter）并取消政党协同开支上限（NRSC）；同日 5–4 守住美联储独立性（Cook）及 15 州+DC 邮戳宽限（Watson）", "source_ids": ["scotus_slaughter_2026", "scotus_cook_2026", "scotus_watson_2026", "scotus_nrsc_2026", "ncsl_mail_ballots"]}]}, "factions": {"roots": [{"id": "root-progressive-gop", "name": "东北温和/艾森豪威尔共和党", "era": "1900–1964", "bloc": "GOP"}, {"id": "root-goldwater-evang", "name": "戈德华特 / 道德多数派 / 福音派", "era": "1964–1980s", "bloc": "GOP"}, {"id": "root-federalist-gingrich", "name": "联邦党人学会 / 金里奇建制", "era": "1982–1994", "bloc": "GOP"}, {"id": "root-neocon-coldwar", "name": "冷战反共自由派 / 鹰派官僚", "era": "1970s–2000s", "bloc": "MIX"}, {"id": "root-perot-teaparty", "name": "佩罗 / 布坎南 / 2010 茶党", "era": "1992–2010s", "bloc": "GOP"}, {"id": "root-silicon-libertarian", "name": "硅谷自由意志 / 国防 AI 资本", "era": "2010s–", "bloc": "MIX"}, {"id": "root-newdeal-labor", "name": "1932 新政劳工与产业工会", "era": "1932–1980s", "bloc": "DEM"}, {"id": "root-southern-populist", "name": "战后南方经济民粹（去隔离化）", "era": "1940s–1970s", "bloc": "DEM"}, {"id": "root-civilrights-rainbow", "name": "1964 民权运动 / 彩虹联盟", "era": "1964–1988", "bloc": "DEM"}, {"id": "root-dlc-clinton", "name": "1985 DLC / 克林顿新民主党", "era": "1985–2000s", "bloc": "DEM"}, {"id": "root-mcgovern-sanders", "name": "1972 麦戈文 / DSA / 2016 桑德斯", "era": "1972–2016", "bloc": "DEM"}], "factions": [{"id": "gop-maga", "party_id": "US_GOP", "name": "美国优先 / MAGA & 科技右翼", "short_name": "MAGA & 科技右翼", "parents": [{"from_id": "root-perot-teaparty", "since": 1992, "until": 2016, "weight": 3}, {"from_id": "root-silicon-libertarian", "since": 2016, "until": null, "weight": 2}, {"from_id": "root-newdeal-labor", "since": 2016, "until": null, "weight": 2}], "donors": "传统能源、汽车、NRA + 硅谷加密与国防 AI 资本", "base": "铁锈带与农村无大学学历工薪、部分男性与拉丁裔蓝领", "tension": "反战孤立“另类 MAGA”与高技术优绩/产业政策派之间存在结构摩擦", "source_ids": ["pew_validated", "t3_guashu_2026"]}, {"id": "gop-evangelical", "party_id": "US_GOP", "name": "自由党团 / 基督教福音派右翼", "short_name": "自由党团 / 福音派", "parents": [{"from_id": "root-goldwater-evang", "since": 1964, "until": null, "weight": 3}, {"from_id": "root-perot-teaparty", "since": 2010, "until": null, "weight": 2}], "donors": "红州能源与本土财团、福音派教会与宗教保守网络", "base": "深南与中西部白人福音派、传统财政保守红州选民", "tension": "文化上拥抱强硬右翼，但在赤字扩张与行政专断上与民粹派存在暗战", "source_ids": ["balmer_2014", "grossmann_hopkins_2016"]}, {"id": "gop-constitutional", "party_id": "US_GOP", "name": "宪法保守与国会建制派", "short_name": "宪法保守 / 建制派", "parents": [{"from_id": "root-federalist-gingrich", "since": 1982, "until": null, "weight": 3}, {"from_id": "root-goldwater-evang", "since": 1980, "until": 2016, "weight": 1}], "donors": "保守法学基金、传统商界与美国商会", "base": "红州法律精英、职业建制参议员", "tension": "深耕最高法与参院程序；内部在司法原旨主义激进派与建制持重派间存在路线分叉", "source_ids": ["brookings_vsc", "scotus_archive"]}, {"id": "gop-neocon", "party_id": "US_GOP", "name": "新保守主义（Neocons）", "short_name": "新保守派", "parents": [{"from_id": "root-neocon-coldwar", "since": 1972, "until": null, "weight": 3}], "donors": "军工复合体、外交安全智库与跨届旋转门", "base": "精英智库与国安官僚（缺乏本土选票底盘）", "tension": "党派黏性弱，部分融入共和党对华/对伊鹰派，部分流向民主党外交建制", "source_ids": ["grossmann_hopkins_2016", "t3_guashu_2026"]}, {"id": "gop-rockefeller", "party_id": "US_GOP", "name": "洛克菲勒温和建制派（边缘化）", "short_name": "洛克菲勒温和派", "parents": [{"from_id": "root-progressive-gop", "since": 1952, "until": 2016, "weight": 3}], "donors": "东北部老牌产业与华尔街世家", "base": "东北部郊区温和中产（1990s 起大量选民转向民主党）", "tension": "1964 后持续萎缩，被党内贴上 RINO 标签，在当代国会极度边缘化", "source_ids": ["carmines_stimson_1989", "brookings_vsc"]}, {"id": "dem-labor", "party_id": "US_DEM", "name": "老劳工 / 蓝狗温和派", "short_name": "老劳工 / 蓝狗派", "parents": [{"from_id": "root-newdeal-labor", "since": 1932, "until": null, "weight": 3}], "donors": "五大湖制造业与建筑工会", "base": "中老年白人蓝领、传统工业镇选民", "tension": "随去工业化长期萎缩老龄化，选民向 MAGA 与本土民粹持续分流", "source_ids": ["schickler_2016", "pew_validated"]}, {"id": "dem-civilrights", "party_id": "US_DEM", "name": "黑人党团与自由民主派", "short_name": "黑人党团 / 民权派", "parents": [{"from_id": "root-civilrights-rainbow", "since": 1964, "until": null, "weight": 3}], "donors": "黑人教会网络、平权倡导团体与主流传媒", "base": "非裔铁票、城市女性与多元族裔中产", "tension": "掌握国会党鞭与道德高地，但建制派近年面临年轻进步派初选挑战", "source_ids": ["carmines_stimson_1989", "grossmann_hopkins_2016"]}, {"id": "dem-clinton", "party_id": "US_DEM", "name": "新民主党 / 丰饶主义供给派", "short_name": "新民主 / 丰饶派", "parents": [{"from_id": "root-dlc-clinton", "since": 1985, "until": null, "weight": 3}, {"from_id": "root-progressive-gop", "since": 1996, "until": null, "weight": 2}], "donors": "华尔街温和资本、硅谷主流与大都市郊区专业阶层", "base": "高学历富裕郊区中间选民（承接大量前洛克菲勒郊区选民）", "tension": "试图用放松审批+大建住房与清洁能源重夺中间盘，但基层动员偏弱", "source_ids": ["pew_validated", "grossmann_hopkins_2016"]}, {"id": "dem-establishment", "party_id": "US_DEM", "name": "国会山建制控盘派", "short_name": "国会山建制派", "parents": [{"from_id": "root-dlc-clinton", "since": 1992, "until": null, "weight": 2}, {"from_id": "root-newdeal-labor", "since": 1964, "until": 2008, "weight": 1}, {"from_id": "root-neocon-coldwar", "since": 2016, "until": null, "weight": 1}], "donors": "跨国资产管理巨头、大型科技与药企合规献金", "base": "深蓝大都市中产阶级化白领", "tension": "文化偏左、经济亲跨国资本，面临代际退潮与草根反叛", "source_ids": ["brookings_vsc", "t3_guashu_2026"]}, {"id": "dem-progressive", "party_id": "US_DEM", "name": "进步派 & DSA 都市民主社会主义者", "short_name": "进步派 / DSA", "parents": [{"from_id": "root-mcgovern-sanders", "since": 1972, "until": null, "weight": 3}], "donors": "草根小额捐款（$5–$15）、高校与独立播客/短视频生态", "base": "高学历低收入青年、穆斯林与大都市租户/新移民", "tension": "擅长纽约/芝加哥等深蓝都市地推夺权，但全国普选外溢与候选人审查受限", "source_ids": ["pew_validated", "t3_guashu_2026"]}, {"id": "dem-south-populist", "party_id": "US_DEM", "name": "南方民粹民主党（新锐）", "short_name": "南方民粹民主党", "parents": [{"from_id": "root-southern-populist", "since": 1970, "until": null, "weight": 3}], "donors": "地方医疗从业者、中小企业与反州外资本联盟", "base": "南方与阳光带温和宗教中产、白卡/医保受益群体", "tension": "主打温和宗教+护医保+反州外大资本，但在文化议题上与都市 DSA 路线互斥", "source_ids": ["key_1949", "t3_guashu_2026"]}]}, "shifts": [{"id": "shift-south-whites", "group": "南方白人", "direction": "蓝 → 深红", "color": "#dc2626", "summary": "1877 重建结束锁成民主党“铁南方”→ 1948 瑟蒙德出走 → 1964 戈德华特破冰 → 1994 南方国会翻红", "metric_note": "民主党总统/联邦大选支持率估算趋势（%）", "points": [{"year": 1952, "val": 52, "note": "铁南方松动初期"}, {"year": 1964, "val": 36, "note": "民权法后深南五州翻红"}, {"year": 1980, "val": 35, "note": "里根整合南方白人"}, {"year": 1996, "val": 36, "note": "克林顿南方本土缓冲"}, {"year": 2012, "val": 27, "note": "深红固化"}, {"year": 2024, "val": 24, "note": "仅大都市郊区局部回蓝"}], "source_ids": ["key_1949", "carmines_stimson_1989", "pew_validated"]}, {"id": "shift-black", "group": "非裔选民", "direction": "红 → 铁蓝", "color": "#2563eb", "summary": "1865 效忠“林肯之党”共和党 → 1936 新政救济首转向 → 1964 民权法后固化 85%–90% 民主党铁盘", "metric_note": "民主党总统大选得票率（%）", "points": [{"year": 1932, "val": 25, "note": "仍偏“林肯之党”"}, {"year": 1936, "val": 71, "note": "新政转向 FDR"}, {"year": 1964, "val": 94, "note": "《民权法案》后彻底锁定"}, {"year": 1980, "val": 85, "note": "稳定基石"}, {"year": 2012, "val": 93, "note": "奥巴马连任高峰"}, {"year": 2024, "val": 85, "note": "年轻男性微松动，盘面仍稳（85%–90% 区间）"}], "source_ids": ["schickler_2016", "carmines_stimson_1989", "pew_validated"]}, {"id": "shift-evangelicals", "group": "白人福音派", "direction": "摇摆 → 铁红", "color": "#b91c1c", "summary": "1976 尚可投卡特 → IRS 审查宗教隔离学校免税资格（Balmer 2014）与 Roe 案共同激活 → 1980 彻底翻红", "metric_note": "民主党总统大选得票率（%）", "points": [{"year": 1976, "val": 49, "note": "南部浸信会卡特获高支持"}, {"year": 1980, "val": 33, "note": "道德多数派助里根"}, {"year": 1996, "val": 32, "note": "文化战争定型"}, {"year": 2004, "val": 21, "note": "小布什宗教动员高峰"}, {"year": 2016, "val": 16, "note": "高度绑定共和党"}, {"year": 2024, "val": 17, "note": "共和党最稳草根底盘"}], "source_ids": ["balmer_2014", "pew_validated"]}, {"id": "shift-rustbelt", "group": "五大湖铁锈带（宾/密/威）", "direction": "蓝墙 → 双向摇摆", "color": "#7c3aed", "summary": "1992–2012 连续六届全蓝形成“蓝墙”（注：1972/80/84/88 共和党曾胜出，并非八十年铁蓝）→ 2016 塌陷为全美最剧烈摇摆带", "metric_note": "宾/密/威三州民主党平均净胜率（pct，换算至 50 基准）", "points": [{"year": 1984, "val": 44, "note": "里根横扫三州（非蓝墙）"}, {"year": 1996, "val": 55, "note": "1992–2012 蓝墙成势"}, {"year": 2008, "val": 57, "note": "奥巴马蓝墙峰值"}, {"year": 2016, "val": 49, "note": "特朗普 0.2%–0.8% 击穿三州"}, {"year": 2020, "val": 51, "note": "拜登微弱回蓝"}, {"year": 2024, "val": 49, "note": "特朗普再度翻红"}], "source_ids": ["ucsb_app_midterm", "pew_validated"]}, {"id": "shift-college-vs-latino", "group": "高学历白人（郊区）", "direction": "偏红 → 强蓝", "color": "#0284c7", "summary": "1980–2008 传统偏共和党富裕郊区，2016 后反民粹与 Dobbs 议题驱动大幅左移，与部分拉丁裔工薪右摆形成交叉剪刀差", "metric_note": "民主党总统大选得票率（%）", "points": [{"year": 1984, "val": 36, "note": "里根郊区铁盘"}, {"year": 1996, "val": 44, "note": "克林顿开始蚕食"}, {"year": 2008, "val": 47, "note": "基本五五开"}, {"year": 2016, "val": 49, "note": "反民粹拐点"}, {"year": 2020, "val": 54, "note": "郊区高学历明确翻蓝"}, {"year": 2024, "val": 55, "note": "蓝营核心压舱石"}], "source_ids": ["pew_validated"]}, {"id": "shift-catholics", "group": "天主教选民（史上最大摇摆宗教群体）", "direction": "强蓝 → 精准风向标", "color": "#059669", "summary": "1932–1960 新政联盟核心（肯尼迪获近八成），随白人天主教郊区化与堕胎议题分化，成为 1980 后全美最精准的总统胜负风向标", "metric_note": "民主党总统大选得票率（%）", "points": [{"year": 1960, "val": 78, "note": "首位天主教总统肯尼迪峰值"}, {"year": 1972, "val": 48, "note": "尼克松首度撬动"}, {"year": 1980, "val": 42, "note": "里根民主党分化"}, {"year": 1996, "val": 53, "note": "克林顿回拉"}, {"year": 2012, "val": 50, "note": "白人天主教偏红 vs 拉丁裔偏蓝"}, {"year": 2024, "val": 44, "note": "随拉丁裔与工薪右摆转向共和党"}], "source_ids": ["pew_validated", "grossmann_hopkins_2016"]}, {"id": "shift-gender-gap", "group": "性别鸿沟（女性 vs 男性差值）", "direction": "1980 定型并持续走阔", "color": "#db2777", "summary": "1980 年里根当选标志现代“性别鸿沟”成型：女性（尤高学历与未婚女性）持续偏蓝，男性（尤无大学学历与青年男性）持续偏红，Dobbs 案后进一步拉大", "metric_note": "女性投民主党比例（%，男性约低 10–14 个百分点）", "points": [{"year": 1980, "val": 45, "note": "首次出现稳定 8pct 性别差"}, {"year": 1996, "val": 54, "note": "克林顿“足球妈妈”优势"}, {"year": 2008, "val": 56, "note": "两位数差距常态化"}, {"year": 2016, "val": 54, "note": "高学历女性大幅左移"}, {"year": 2020, "val": 55, "note": "郊区女性助拜登"}, {"year": 2024, "val": 53, "note": "青年男女剪刀差创纪录"}], "source_ids": ["pew_validated"]}], "biennial": [{"year": 1932, "term": "第 73 届国会", "type": "pres", "head": "富兰克林·罗斯福", "pres_party": "US_DEM", "status": "unified", "status_zh": "统一政府（民主）", "margin": "472–59 EV", "note": "大萧条催生新政联盟（劳工+南方白人+城市移民）", "h_dem": 313, "h_gop": 117, "h_other": 5, "h_total": 435, "s_dem": 59, "s_gop": 36, "s_other": 1, "s_total": 96}, {"year": 1934, "term": "第 74 届国会", "type": "mid", "head": "富兰克林·罗斯福", "pres_party": "US_DEM", "status": "unified", "status_zh": "统一政府（民主）", "margin": "+9 众 / +10 参", "note": "新政蜜月期罕见执政党两院双增", "h_dem": 322, "h_gop": 103, "h_other": 10, "h_total": 435, "s_dem": 69, "s_gop": 25, "s_other": 2, "s_total": 96}, {"year": 1936, "term": "第 75 届国会", "type": "pres", "head": "富兰克林·罗斯福", "pres_party": "US_DEM", "status": "unified", "status_zh": "统一政府（民主）", "margin": "523–8 EV", "note": "非裔选民大举转向 FDR，新政联盟达峰", "h_dem": 333, "h_gop": 89, "h_other": 13, "h_total": 435, "s_dem": 75, "s_gop": 17, "s_other": 4, "s_total": 96}, {"year": 1938, "term": "第 76 届国会", "type": "mid", "head": "富兰克林·罗斯福", "pres_party": "US_DEM", "status": "unified", "status_zh": "统一政府（民主）", "margin": "-72 众 (-16.6%)", "note": "南方保守派与共和党形成跨党“保守联盟”制衡新政", "h_dem": 262, "h_gop": 169, "h_other": 4, "h_total": 435, "s_dem": 69, "s_gop": 23, "s_other": 4, "s_total": 96}, {"year": 1940, "term": "第 77 届国会", "type": "pres", "head": "富兰克林·罗斯福", "pres_party": "US_DEM", "status": "unified", "status_zh": "统一政府（民主）", "margin": "449–82 EV", "note": "罗斯福打破两任惯例三连任", "h_dem": 267, "h_gop": 162, "h_other": 6, "h_total": 435, "s_dem": 66, "s_gop": 28, "s_other": 2, "s_total": 96}, {"year": 1942, "term": "第 78 届国会", "type": "mid", "head": "富兰克林·罗斯福", "pres_party": "US_DEM", "status": "unified", "status_zh": "统一政府（民主）", "margin": "-45 众 / -9 参", "note": "二战中期物价管制触发国会大幅回调", "h_dem": 222, "h_gop": 209, "h_other": 4, "h_total": 435, "s_dem": 57, "s_gop": 38, "s_other": 1, "s_total": 96}, {"year": 1944, "term": "第 79 届国会", "type": "pres", "head": "富兰克林·罗斯福", "pres_party": "US_DEM", "status": "unified", "status_zh": "统一政府（民主）", "margin": "432–99 EV", "note": "战时四连任，杜鲁门继任副总统", "h_dem": 243, "h_gop": 190, "h_other": 2, "h_total": 435, "s_dem": 57, "s_gop": 38, "s_other": 1, "s_total": 96}, {"year": 1946, "term": "第 80 届国会", "type": "mid", "head": "哈里·杜鲁门", "pres_party": "US_DEM", "status": "divided", "status_zh": "分立政府", "margin": "-56 众 / -12 参", "note": "共和党 16 年来首夺两院，通过《塔夫脱-哈特莱法》", "h_dem": 188, "h_gop": 246, "h_other": 1, "h_total": 435, "s_dem": 45, "s_gop": 51, "s_other": 0, "s_total": 96}, {"year": 1948, "term": "第 81 届国会", "type": "pres", "head": "哈里·杜鲁门", "pres_party": "US_DEM", "status": "unified", "status_zh": "统一政府（民主）", "margin": "303–189–39 EV", "note": "瑟蒙德州权民主党（Dixiecrats）首次携南方州出走", "h_dem": 263, "h_gop": 171, "h_other": 1, "h_total": 435, "s_dem": 54, "s_gop": 42, "s_other": 0, "s_total": 96}, {"year": 1950, "term": "第 82 届国会", "type": "mid", "head": "哈里·杜鲁门", "pres_party": "US_DEM", "status": "unified", "status_zh": "统一政府（民主）", "margin": "-28 众 / -6 参", "note": "朝鲜战争初期民主党保住微弱多数", "h_dem": 235, "h_gop": 199, "h_other": 1, "h_total": 435, "s_dem": 49, "s_gop": 47, "s_other": 0, "s_total": 96}, {"year": 1952, "term": "第 83 届国会", "type": "pres", "head": "德怀特·艾森豪威尔", "pres_party": "US_GOP", "status": "unified", "status_zh": "统一政府（共和）", "margin": "442–89 EV", "note": "艾森豪威尔重夺白宫与两院，确立现代共和党共识", "h_dem": 213, "h_gop": 221, "h_other": 1, "h_total": 435, "s_dem": 47, "s_gop": 48, "s_other": 1, "s_total": 96}, {"year": 1954, "term": "第 84 届国会", "type": "mid", "head": "德怀特·艾森豪威尔", "pres_party": "US_GOP", "status": "divided", "status_zh": "分立政府", "margin": "-18 众", "note": "民主党夺回并开启长达 40 年众议院主导权", "h_dem": 232, "h_gop": 203, "h_other": 0, "h_total": 435, "s_dem": 48, "s_gop": 47, "s_other": 1, "s_total": 96}, {"year": 1956, "term": "第 85 届国会", "type": "pres", "head": "德怀特·艾森豪威尔", "pres_party": "US_GOP", "status": "divided", "status_zh": "分立政府", "margin": "457–73 EV", "note": "艾森豪威尔高票连任但未带红国会", "h_dem": 234, "h_gop": 201, "h_other": 0, "h_total": 435, "s_dem": 49, "s_gop": 47, "s_other": 0, "s_total": 96}, {"year": 1958, "term": "第 86 届国会", "type": "mid", "head": "德怀特·艾森豪威尔", "pres_party": "US_GOP", "status": "divided", "status_zh": "分立政府", "margin": "-48 众 / -13 参", "note": "战后最惨重执政党参院失分（-13），北方自由派大举入国会", "h_dem": 283, "h_gop": 153, "h_other": 0, "h_total": 436, "s_dem": 64, "s_gop": 34, "s_other": 0, "s_total": 98}, {"year": 1960, "term": "第 87 届国会", "type": "pres", "head": "约翰·肯尼迪", "pres_party": "US_DEM", "status": "unified", "status_zh": "统一政府（民主）", "margin": "303–219 EV", "note": "首位天主教总统险胜尼克松，夏威夷/阿拉斯加入联邦后参院定格 100 席", "h_dem": 262, "h_gop": 175, "h_other": 0, "h_total": 437, "s_dem": 64, "s_gop": 36, "s_other": 0, "s_total": 100}, {"year": 1962, "term": "第 88 届国会", "type": "mid", "head": "约翰·肯尼迪", "pres_party": "US_DEM", "status": "unified", "status_zh": "统一政府（民主）", "margin": "-4 众 / +3 参", "note": "古巴导弹危机凝聚民意，几乎无损", "h_dem": 258, "h_gop": 176, "h_other": 1, "h_total": 435, "s_dem": 67, "s_gop": 33, "s_other": 0, "s_total": 100}, {"year": 1964, "term": "第 89 届国会", "type": "pres", "head": "林登·约翰逊", "pres_party": "US_DEM", "status": "unified", "status_zh": "统一政府（民主）", "margin": "486–52 EV", "note": "《民权法案》签字后戈德华特首夺深南五州，南方换边破冰", "h_dem": 295, "h_gop": 140, "h_other": 0, "h_total": 435, "s_dem": 68, "s_gop": 32, "s_other": 0, "s_total": 100}, {"year": 1966, "term": "第 90 届国会", "type": "mid", "head": "林登·约翰逊", "pres_party": "US_DEM", "status": "unified", "status_zh": "统一政府（民主）", "margin": "-47 众 (-10.8%)", "note": "越战与都市骚乱触发保守派强力回弹", "h_dem": 247, "h_gop": 187, "h_other": 1, "h_total": 435, "s_dem": 64, "s_gop": 36, "s_other": 0, "s_total": 100}, {"year": 1968, "term": "第 91 届国会", "type": "pres", "head": "理查德·尼克松", "pres_party": "US_GOP", "status": "divided", "status_zh": "分立政府", "margin": "301–191–46 EV", "note": "尼克松“南方策略”+ 华莱士分票，新政联盟正式瓦解", "h_dem": 243, "h_gop": 192, "h_other": 0, "h_total": 435, "s_dem": 57, "s_gop": 43, "s_other": 0, "s_total": 100}, {"year": 1970, "term": "第 92 届国会", "type": "mid", "head": "理查德·尼克松", "pres_party": "US_GOP", "status": "divided", "status_zh": "分立政府", "margin": "-12 众 / +2 参", "note": "分立政府拉锯，两党议会基本稳固", "h_dem": 255, "h_gop": 179, "h_other": 1, "h_total": 435, "s_dem": 54, "s_gop": 44, "s_other": 2, "s_total": 100}, {"year": 1972, "term": "第 93 届国会", "type": "pres", "head": "理查德·尼克松", "pres_party": "US_GOP", "status": "divided", "status_zh": "分立政府", "margin": "520–17 EV", "note": "McGovern–Fraser 初选改革首次大选实战；尼克松压倒性连任", "h_dem": 242, "h_gop": 192, "h_other": 1, "h_total": 435, "s_dem": 56, "s_gop": 42, "s_other": 2, "s_total": 100}, {"year": 1974, "term": "第 94 届国会", "type": "mid", "head": "杰拉尔德·福特", "pres_party": "US_GOP", "status": "divided", "status_zh": "分立政府", "margin": "-48 众 (-11.0%)", "note": "水门事件清洗；翌年参院将阻挠议事门槛降至 60 票", "h_dem": 291, "h_gop": 144, "h_other": 0, "h_total": 435, "s_dem": 60, "s_gop": 38, "s_other": 2, "s_total": 100}, {"year": 1976, "term": "第 95 届国会", "type": "pres", "head": "吉米·卡特", "pres_party": "US_DEM", "status": "unified", "status_zh": "统一政府（民主）", "margin": "297–240 EV", "note": "南部浸信会卡特最后一次凭南方白人微弱优势赢下白宫", "h_dem": 292, "h_gop": 143, "h_other": 0, "h_total": 435, "s_dem": 61, "s_gop": 38, "s_other": 1, "s_total": 100}, {"year": 1978, "term": "第 96 届国会", "type": "mid", "head": "吉米·卡特", "pres_party": "US_DEM", "status": "unified", "status_zh": "统一政府（民主）", "margin": "-15 众", "note": "加州 13 号提案掀起全国减税浪潮", "h_dem": 277, "h_gop": 158, "h_other": 0, "h_total": 435, "s_dem": 58, "s_gop": 41, "s_other": 1, "s_total": 100}, {"year": 1980, "term": "第 97 届国会", "type": "pres", "head": "罗纳德·里根", "pres_party": "US_GOP", "status": "divided", "status_zh": "分立政府", "margin": "489–49 EV", "note": "里根革命：白人福音派+里根民主党合流，参院 26 年来首翻红", "h_dem": 242, "h_gop": 192, "h_other": 1, "h_total": 435, "s_dem": 46, "s_gop": 53, "s_other": 1, "s_total": 100}, {"year": 1982, "term": "第 98 届国会", "type": "mid", "head": "罗纳德·里根", "pres_party": "US_GOP", "status": "divided", "status_zh": "分立政府", "margin": "-26 众", "note": "衰退压低众院共和党席位，参院仍守红", "h_dem": 269, "h_gop": 166, "h_other": 0, "h_total": 435, "s_dem": 46, "s_gop": 54, "s_other": 0, "s_total": 100}, {"year": 1984, "term": "第 99 届国会", "type": "pres", "head": "罗纳德·里根", "pres_party": "US_GOP", "status": "divided", "status_zh": "分立政府", "margin": "525–13 EV", "note": "里根赢下 49 州（含宾/密/威），印证“蓝墙”尚未成型", "h_dem": 253, "h_gop": 182, "h_other": 0, "h_total": 435, "s_dem": 47, "s_gop": 53, "s_other": 0, "s_total": 100}, {"year": 1986, "term": "第 100 届国会", "type": "mid", "head": "罗纳德·里根", "pres_party": "US_GOP", "status": "divided", "status_zh": "分立政府", "margin": "-5 众 / -8 参", "note": "民主党重夺参议院；同年签署 IRCA 移民改革法", "h_dem": 258, "h_gop": 177, "h_other": 0, "h_total": 435, "s_dem": 55, "s_gop": 45, "s_other": 0, "s_total": 100}, {"year": 1988, "term": "第 101 届国会", "type": "pres", "head": "乔治·H·W·布什", "pres_party": "US_GOP", "status": "divided", "status_zh": "分立政府", "margin": "426–111 EV", "note": "老布什连拿宾州与密歇根，延续白宫共和党 12 年执政", "h_dem": 260, "h_gop": 175, "h_other": 0, "h_total": 435, "s_dem": 55, "s_gop": 45, "s_other": 0, "s_total": 100}, {"year": 1990, "term": "第 102 届国会", "type": "mid", "head": "乔治·H·W·布什", "pres_party": "US_GOP", "status": "divided", "status_zh": "分立政府", "margin": "-8 众", "note": "经济降温，桑德斯以独立身份首入众院", "h_dem": 267, "h_gop": 167, "h_other": 1, "h_total": 435, "s_dem": 56, "s_gop": 44, "s_other": 0, "s_total": 100}, {"year": 1992, "term": "第 103 届国会", "type": "pres", "head": "比尔·克林顿", "pres_party": "US_DEM", "status": "unified", "status_zh": "统一政府（民主）", "margin": "370–168 EV", "note": "克林顿开启 1992–2012“蓝墙”时代；佩罗第三方夺 18.9% 普选票", "h_dem": 258, "h_gop": 176, "h_other": 1, "h_total": 435, "s_dem": 57, "s_gop": 43, "s_other": 0, "s_total": 100}, {"year": 1994, "term": "第 104 届国会", "type": "mid", "head": "比尔·克林顿", "pres_party": "US_DEM", "status": "divided", "status_zh": "分立政府", "margin": "-54 众 (-12.4%)", "note": "金里奇革命终结民主党 40 年众院垄断且南方席位首翻红", "h_dem": 204, "h_gop": 230, "h_other": 1, "h_total": 435, "s_dem": 47, "s_gop": 53, "s_other": 0, "s_total": 100}, {"year": 1996, "term": "第 105 届国会", "type": "pres", "head": "比尔·克林顿", "pres_party": "US_DEM", "status": "divided", "status_zh": "分立政府", "margin": "379–159 EV", "note": "克林顿连任对垒共和党国会，福利改革与预算平衡达成", "h_dem": 206, "h_gop": 227, "h_other": 2, "h_total": 435, "s_dem": 45, "s_gop": 55, "s_other": 0, "s_total": 100}, {"year": 1998, "term": "第 106 届国会", "type": "mid", "head": "比尔·克林顿", "pres_party": "US_DEM", "status": "divided", "status_zh": "分立政府", "margin": "+4 众", "note": "弹劾案反噬共和党，金里奇辞职", "h_dem": 211, "h_gop": 223, "h_other": 1, "h_total": 435, "s_dem": 45, "s_gop": 55, "s_other": 0, "s_total": 100}, {"year": 2000, "term": "第 107 届国会", "type": "pres", "head": "乔治·W·布什", "pres_party": "US_GOP", "status": "unified_tie", "status_zh": "统一政府*（副总统破平）", "margin": "271–266 EV", "note": "佛州重计最高法裁决；红蓝固定电视配色自此定型", "h_dem": 212, "h_gop": 221, "h_other": 2, "h_total": 435, "s_dem": 50, "s_gop": 50, "s_other": 0, "s_total": 100}, {"year": 2002, "term": "第 108 届国会", "type": "mid", "head": "乔治·W·布什", "pres_party": "US_GOP", "status": "unified", "status_zh": "统一政府（共和）", "margin": "+8 众 / +2 参", "note": "9·11 后共和党重夺参院并扩大众院优势", "h_dem": 204, "h_gop": 229, "h_other": 2, "h_total": 435, "s_dem": 49, "s_gop": 51, "s_other": 0, "s_total": 100}, {"year": 2004, "term": "第 109 届国会", "type": "pres", "head": "乔治·W·布什", "pres_party": "US_GOP", "status": "unified", "status_zh": "统一政府（共和）", "margin": "286–251 EV", "note": "福音派文化动员助小布什连任并扩两院多数", "h_dem": 202, "h_gop": 232, "h_other": 1, "h_total": 435, "s_dem": 45, "s_gop": 55, "s_other": 0, "s_total": 100}, {"year": 2006, "term": "第 110 届国会", "type": "mid", "head": "乔治·W·布什", "pres_party": "US_GOP", "status": "divided", "status_zh": "分立政府", "margin": "-30 众 / -6 参", "note": "民主党夺回两院，佩洛西任众院议长、哈里·里德任参院多数党领袖", "h_dem": 233, "h_gop": 202, "h_other": 0, "h_total": 435, "s_dem": 51, "s_gop": 49, "s_other": 0, "s_total": 100}, {"year": 2008, "term": "第 111 届国会", "type": "pres", "head": "巴拉克·奥巴马", "pres_party": "US_DEM", "status": "unified", "status_zh": "统一政府（民主）", "margin": "365–173 EV", "note": "金融危机助奥巴马胜选；多元都市/青年联盟对抗乡村白人", "h_dem": 256, "h_gop": 178, "h_other": 1, "h_total": 435, "s_dem": 59, "s_gop": 41, "s_other": 0, "s_total": 100}, {"year": 2010, "term": "第 112 届国会", "type": "mid", "head": "巴拉克·奥巴马", "pres_party": "US_DEM", "status": "divided", "status_zh": "分立政府", "margin": "-63 众 (-14.5%)", "note": "ACA 医改引爆茶党海啸；共和党控州议会主导 2010 选区重划", "h_dem": 193, "h_gop": 242, "h_other": 0, "h_total": 435, "s_dem": 53, "s_gop": 47, "s_other": 0, "s_total": 100}, {"year": 2012, "term": "第 113 届国会", "type": "pres", "head": "巴拉克·奥巴马", "pres_party": "US_DEM", "status": "divided", "status_zh": "分立政府", "margin": "332–206 EV", "note": "奥巴马凭蓝墙连任，次年民主党启动低级法官 51 票核选项", "h_dem": 201, "h_gop": 234, "h_other": 0, "h_total": 435, "s_dem": 55, "s_gop": 45, "s_other": 0, "s_total": 100}, {"year": 2014, "term": "第 114 届国会", "type": "mid", "head": "巴拉克·奥巴马", "pres_party": "US_DEM", "status": "divided", "status_zh": "分立政府", "margin": "-13 众 / -9 参", "note": "共和党大夺参院 9 席掌控两院，全面冻结奥巴马提名", "h_dem": 188, "h_gop": 247, "h_other": 0, "h_total": 435, "s_dem": 46, "s_gop": 54, "s_other": 0, "s_total": 100}, {"year": 2016, "term": "第 115 届国会", "type": "pres", "head": "唐纳德·特朗普", "pres_party": "US_GOP", "status": "unified", "status_zh": "统一政府（共和）", "margin": "304–227 EV", "note": "铁锈带 1992–2012 蓝墙宾/密/威塌陷，学历分化主导政局", "h_dem": 194, "h_gop": 241, "h_other": 0, "h_total": 435, "s_dem": 48, "s_gop": 52, "s_other": 0, "s_total": 100}, {"year": 2018, "term": "第 116 届国会", "type": "mid", "head": "唐纳德·特朗普", "pres_party": "US_GOP", "status": "divided", "status_zh": "分立政府", "margin": "-41 众 (-9.4%)", "note": "大都市高学历郊区大幅倒向民主党，众院翻蓝", "h_dem": 235, "h_gop": 199, "h_other": 1, "h_total": 435, "s_dem": 47, "s_gop": 53, "s_other": 0, "s_total": 100}, {"year": 2020, "term": "第 117 届国会", "type": "pres", "head": "乔·拜登", "pres_party": "US_DEM", "status": "unified_tie", "status_zh": "统一政府*（副总统破平）", "margin": "306–232 EV", "note": "疫情高投票率重夺铁锈带；郊区与拉丁裔开始反向分化", "h_dem": 222, "h_gop": 213, "h_other": 0, "h_total": 435, "s_dem": 50, "s_gop": 50, "s_other": 0, "s_total": 100}, {"year": 2022, "term": "第 118 届国会", "type": "mid", "head": "乔·拜登", "pres_party": "US_DEM", "status": "divided", "status_zh": "分立政府", "margin": "-9 众 (-2.1%)", "note": "Dobbs 堕胎判例对冲通胀冲击，创近百年罕见小幅中期失分", "h_dem": 213, "h_gop": 222, "h_other": 0, "h_total": 435, "s_dem": 51, "s_gop": 49, "s_other": 0, "s_total": 100}, {"year": 2024, "term": "第 119 届国会", "type": "pres", "head": "唐纳德·特朗普", "pres_party": "US_GOP", "status": "unified", "status_zh": "统一政府（共和）", "margin": "312–226 EV", "note": "通胀与边境驱动工薪与部分拉丁裔右移，特朗普重返白宫", "h_dem": 215, "h_gop": 220, "h_other": 0, "h_total": 435, "s_dem": 47, "s_gop": 53, "s_other": 0, "s_total": 100}, {"year": 2026, "term": "第 120 届国会", "type": "mid", "head": "唐纳德·特朗普", "pres_party": "US_GOP", "status": "divided", "status_zh": "分立政府", "margin": "-47 众* / -9 参", "note": "两院翻盘但参院未及 60 票；众院按比例并列战后第六大波幅（42 次全量并列 #15）、参院 -9 追平 1958 后最大失分（LA-05/06 两席 12/12 决选）", "h_dem": 260, "h_gop": 173, "h_other": 2, "h_total": 435, "s_dem": 56, "s_gop": 44, "s_other": 0, "s_total": 100}], "midterms": [{"year": 1862, "congress": 38, "leader": "林肯", "party_id": "US_GOP", "seat_change": -3, "chamber_total": 184, "pct_change": -1.63, "senate_change": 8, "note": "内战中期，共和党保住多数并扩参院", "source_id": "ucsb_app_midterm", "rank_all_42": 35, "pct_rank_loss": 19.0, "rank_senate_42": 40}, {"year": 1866, "congress": 40, "leader": "约翰逊", "party_id": "US_GOP", "seat_change": -2, "chamber_total": 193, "pct_change": -1.04, "senate_change": 0, "note": "激进共和党压倒总统主导重建", "source_id": "ucsb_app_midterm", "rank_all_42": 37, "pct_rank_loss": 14.3, "rank_senate_42": 26}, {"year": 1870, "congress": 42, "leader": "格兰特", "party_id": "US_GOP", "seat_change": -31, "chamber_total": 243, "pct_change": -12.76, "senate_change": -4, "note": "南方各州重返国会后民主党回升", "source_id": "ucsb_app_midterm", "rank_all_42": 10, "pct_rank_loss": 78.6, "rank_senate_42": 20}, {"year": 1874, "congress": 44, "leader": "格兰特", "party_id": "US_GOP", "seat_change": -96, "chamber_total": 292, "pct_change": -32.88, "senate_change": -8, "note": "1873 恐慌引爆重挫，民主党首夺战后众院", "source_id": "ucsb_app_midterm", "rank_all_42": 2, "pct_rank_loss": 97.6, "rank_senate_42": 6}, {"year": 1878, "congress": 46, "leader": "海斯", "party_id": "US_GOP", "seat_change": -9, "chamber_total": 293, "pct_change": -3.07, "senate_change": -6, "note": "重建终结后分立国会固化", "source_id": "ucsb_app_midterm", "rank_all_42": 29, "pct_rank_loss": 33.3, "rank_senate_42": 12}, {"year": 1882, "congress": 48, "leader": "阿瑟", "party_id": "US_GOP", "seat_change": -33, "chamber_total": 325, "pct_change": -10.15, "senate_change": 3, "note": "镀金时代关税与文官改革拉锯", "source_id": "ucsb_app_midterm", "rank_all_42": 18, "pct_rank_loss": 59.5, "rank_senate_42": 35}, {"year": 1886, "congress": 50, "leader": "克利夫兰", "party_id": "US_DEM", "seat_change": -15, "chamber_total": 325, "pct_change": -4.62, "senate_change": 3, "note": "克利夫兰首任小幅失分", "source_id": "ucsb_app_midterm", "rank_all_42": 26, "pct_rank_loss": 40.5, "rank_senate_42": 35}, {"year": 1890, "congress": 52, "leader": "B. 哈里森", "party_id": "US_GOP", "seat_change": -85, "chamber_total": 332, "pct_change": -25.6, "senate_change": 0, "note": "麦金莱高关税法引发选民强烈反噬", "source_id": "ucsb_app_midterm", "rank_all_42": 3, "pct_rank_loss": 95.2, "rank_senate_42": 26}, {"year": 1894, "congress": 54, "leader": "克利夫兰", "party_id": "US_DEM", "seat_change": -125, "chamber_total": 357, "pct_change": -35.01, "senate_change": -4, "note": "1893 大恐慌酿成史上最大众院崩盘（-35.0%）", "source_id": "ucsb_app_midterm", "rank_all_42": 1, "pct_rank_loss": 100.0, "rank_senate_42": 20}, {"year": 1898, "congress": 56, "leader": "麦金莱", "party_id": "US_GOP", "seat_change": -19, "chamber_total": 357, "pct_change": -5.32, "senate_change": 9, "note": "美西战争后共和党稳固第四体系", "source_id": "ucsb_app_midterm", "rank_all_42": 24, "pct_rank_loss": 45.2, "rank_senate_42": 41}, {"year": 1902, "congress": 58, "leader": "老罗斯福", "party_id": "US_GOP", "seat_change": 9, "chamber_total": 386, "pct_change": 2.33, "senate_change": 2, "note": "1900 普查后众院扩容致执政党名义增席", "source_id": "ucsb_app_midterm", "rank_all_42": 42, "pct_rank_loss": 2.4, "rank_senate_42": 31}, {"year": 1906, "congress": 60, "leader": "老罗斯福", "party_id": "US_GOP", "seat_change": -28, "chamber_total": 386, "pct_change": -7.25, "senate_change": 3, "note": "进步主义改革期常规回调", "source_id": "ucsb_app_midterm", "rank_all_42": 20, "pct_rank_loss": 54.8, "rank_senate_42": 35}, {"year": 1910, "congress": 62, "leader": "塔夫脱", "party_id": "US_GOP", "seat_change": -57, "chamber_total": 391, "pct_change": -14.58, "senate_change": -8, "note": "共和党保守/进步内裂，民主党重夺众院", "source_id": "ucsb_app_midterm", "rank_all_42": 6, "pct_rank_loss": 88.1, "rank_senate_42": 6}, {"year": 1914, "congress": 64, "leader": "威尔逊", "party_id": "US_DEM", "seat_change": -61, "chamber_total": 435, "pct_change": -14.02, "senate_change": 5, "note": "众院定格 435 席；进步党选民回流共和党", "source_id": "ucsb_app_midterm", "rank_all_42": 8, "pct_rank_loss": 83.3, "rank_senate_42": 39}, {"year": 1918, "congress": 66, "leader": "威尔逊", "party_id": "US_DEM", "seat_change": -22, "chamber_total": 435, "pct_change": -5.06, "senate_change": -6, "note": "一战尾声共和党重夺两院并阻击国联", "source_id": "ucsb_app_midterm", "rank_all_42": 25, "pct_rank_loss": 42.9, "rank_senate_42": 12}, {"year": 1922, "congress": 68, "leader": "哈定", "party_id": "US_GOP", "seat_change": -77, "chamber_total": 435, "pct_change": -17.7, "senate_change": -6, "note": "战后通胀与农业衰退重创共和党", "source_id": "ucsb_app_midterm", "rank_all_42": 4, "pct_rank_loss": 92.9, "rank_senate_42": 12}, {"year": 1926, "congress": 70, "leader": "柯立芝", "party_id": "US_GOP", "seat_change": -9, "chamber_total": 435, "pct_change": -2.07, "senate_change": -6, "note": "咆哮二十年代繁荣期小幅失分", "source_id": "ucsb_app_midterm", "rank_all_42": 32, "pct_rank_loss": 26.2, "rank_senate_42": 12}, {"year": 1930, "congress": 72, "leader": "胡佛", "party_id": "US_GOP", "seat_change": -52, "chamber_total": 435, "pct_change": -11.95, "senate_change": -8, "note": "大萧条爆发，共和党丢掉众院多数", "source_id": "ucsb_app_midterm", "rank_all_42": 12, "pct_rank_loss": 73.8, "rank_senate_42": 6}, {"year": 1934, "congress": 74, "leader": "罗斯福", "party_id": "US_DEM", "seat_change": 9, "chamber_total": 435, "pct_change": 2.07, "senate_change": 10, "note": "新政蜜月期罕见执政党两院双增", "source_id": "ucsb_app_midterm", "rank_all_42": 41, "pct_rank_loss": 4.8, "rank_senate_42": 42}, {"year": 1938, "congress": 76, "leader": "罗斯福", "party_id": "US_DEM", "seat_change": -72, "chamber_total": 435, "pct_change": -16.55, "senate_change": -7, "note": "1937 衰退叠加填塞法院争议，跨党保守联盟成型", "source_id": "ucsb_app_midterm", "rank_all_42": 5, "pct_rank_loss": 90.5, "rank_senate_42": 11}, {"year": 1942, "congress": 78, "leader": "罗斯福", "party_id": "US_DEM", "seat_change": -45, "chamber_total": 435, "pct_change": -10.34, "senate_change": -9, "note": "二战中期物价管制引发大幅回调", "source_id": "ucsb_app_midterm", "rank_all_42": 17, "pct_rank_loss": 61.9, "rank_senate_42": 3}, {"year": 1946, "congress": 80, "leader": "杜鲁门", "party_id": "US_DEM", "seat_change": -56, "chamber_total": 435, "pct_change": -12.87, "senate_change": -12, "note": "战后通胀与罢工潮，共和党 16 年首夺两院", "source_id": "ucsb_app_midterm", "rank_all_42": 9, "pct_rank_loss": 81.0, "rank_postwar": 2, "rank_senate_42": 2}, {"year": 1950, "congress": 82, "leader": "杜鲁门", "party_id": "US_DEM", "seat_change": -28, "chamber_total": 435, "pct_change": -6.44, "senate_change": -6, "note": "朝鲜战争与麦卡锡主义冲击", "source_id": "ucsb_app_midterm", "rank_all_42": 22, "pct_rank_loss": 50.0, "rank_postwar": 10, "rank_senate_42": 12}, {"year": 1954, "congress": 84, "leader": "艾森豪威尔", "party_id": "US_GOP", "seat_change": -18, "chamber_total": 435, "pct_change": -4.14, "senate_change": -1, "note": "民主党重夺并开启长达 40 年众院主导", "source_id": "ucsb_app_midterm", "rank_all_42": 27, "pct_rank_loss": 38.1, "rank_postwar": 12, "rank_senate_42": 24}, {"year": 1958, "congress": 86, "leader": "艾森豪威尔", "party_id": "US_GOP", "seat_change": -48, "chamber_total": 436, "pct_change": -11.01, "senate_change": -13, "note": "1958 衰退引发二战后最重参院失分（-13）", "source_id": "ucsb_app_midterm", "rank_all_42": 14, "pct_rank_loss": 69.0, "rank_postwar": 5, "rank_senate_42": 1}, {"year": 1962, "congress": 88, "leader": "肯尼迪", "party_id": "US_DEM", "seat_change": -4, "chamber_total": 435, "pct_change": -0.92, "senate_change": 3, "note": "古巴导弹危机凝聚支持，仅失 4 席", "source_id": "ucsb_app_midterm", "rank_all_42": 38, "pct_rank_loss": 11.9, "rank_postwar": 19, "rank_senate_42": 35}, {"year": 1966, "congress": 90, "leader": "约翰逊", "party_id": "US_DEM", "seat_change": -47, "chamber_total": 435, "pct_change": -10.8, "senate_change": -4, "note": "越战与民权后白人反扑，共和党反弹", "source_id": "ucsb_app_midterm", "rank_all_42": 15, "pct_rank_loss": 66.7, "rank_postwar": 6, "rank_senate_42": 20}, {"year": 1970, "congress": 92, "leader": "尼克松", "party_id": "US_GOP", "seat_change": -12, "chamber_total": 435, "pct_change": -2.76, "senate_change": 2, "note": "沉默大多数对冲衰退，损失温和", "source_id": "ucsb_app_midterm", "rank_all_42": 31, "pct_rank_loss": 28.6, "rank_postwar": 15, "rank_senate_42": 31}, {"year": 1974, "congress": 94, "leader": "福特", "party_id": "US_GOP", "seat_change": -48, "chamber_total": 435, "pct_change": -11.03, "senate_change": -5, "note": "水门事件清洗；翌年参院阻挠门槛降至 60 票", "source_id": "ucsb_app_midterm", "rank_all_42": 13, "pct_rank_loss": 71.4, "rank_postwar": 4, "rank_senate_42": 19}, {"year": 1978, "congress": 96, "leader": "卡特", "party_id": "US_DEM", "seat_change": -15, "chamber_total": 435, "pct_change": -3.45, "senate_change": -3, "note": "滞胀抬头与税收反抗初现", "source_id": "ucsb_app_midterm", "rank_all_42": 28, "pct_rank_loss": 35.7, "rank_postwar": 13, "rank_senate_42": 23}, {"year": 1982, "congress": 98, "leader": "里根", "party_id": "US_GOP", "seat_change": -26, "chamber_total": 435, "pct_change": -5.98, "senate_change": 1, "note": "沃尔克加息衰退冲击众院，参院守住", "source_id": "ucsb_app_midterm", "rank_all_42": 23, "pct_rank_loss": 47.6, "rank_postwar": 11, "rank_senate_42": 29}, {"year": 1986, "congress": 100, "leader": "里根", "party_id": "US_GOP", "seat_change": -5, "chamber_total": 435, "pct_change": -1.15, "senate_change": -8, "note": "众院微损但民主党重夺参议院", "source_id": "ucsb_app_midterm", "rank_all_42": 36, "pct_rank_loss": 16.7, "rank_postwar": 18, "rank_senate_42": 6}, {"year": 1990, "congress": 102, "leader": "老布什", "party_id": "US_GOP", "seat_change": -8, "chamber_total": 435, "pct_change": -1.84, "senate_change": -1, "note": "经济放缓与违背不加税承诺", "source_id": "ucsb_app_midterm", "rank_all_42": 34, "pct_rank_loss": 21.4, "rank_postwar": 17, "rank_senate_42": 24}, {"year": 1994, "congress": 104, "leader": "克林顿", "party_id": "US_DEM", "seat_change": -54, "chamber_total": 435, "pct_change": -12.41, "senate_change": -8, "note": "金里奇革命终结民主党 40 年众院垄断且南方首翻红", "source_id": "ucsb_app_midterm", "rank_all_42": 11, "pct_rank_loss": 76.2, "rank_postwar": 3, "rank_senate_42": 6}, {"year": 1998, "congress": 106, "leader": "克林顿", "party_id": "US_DEM", "seat_change": 4, "chamber_total": 435, "pct_change": 0.92, "senate_change": 0, "note": "经济繁荣+弹劾反噬，战后首次中期增席", "source_id": "ucsb_app_midterm", "rank_all_42": 39, "pct_rank_loss": 9.5, "rank_postwar": 20, "rank_senate_42": 26}, {"year": 2002, "congress": 108, "leader": "小布什", "party_id": "US_GOP", "seat_change": 8, "chamber_total": 435, "pct_change": 1.84, "senate_change": 2, "note": "9·11 聚旗效应助执政党罕见增席", "source_id": "ucsb_app_midterm", "rank_all_42": 40, "pct_rank_loss": 7.1, "rank_postwar": 21, "rank_senate_42": 31}, {"year": 2006, "congress": 110, "leader": "小布什", "party_id": "US_GOP", "seat_change": -30, "chamber_total": 435, "pct_change": -6.9, "senate_change": -6, "note": "伊拉克战争泥潭，民主党重夺两院（佩洛西/里德）", "source_id": "ucsb_app_midterm", "rank_all_42": 21, "pct_rank_loss": 52.4, "rank_postwar": 9, "rank_senate_42": 12}, {"year": 2010, "congress": 112, "leader": "奥巴马", "party_id": "US_DEM", "seat_change": -63, "chamber_total": 435, "pct_change": -14.48, "senate_change": -6, "note": "ACA 医改引爆茶党海啸，共和党掌控十年划区", "source_id": "ucsb_app_midterm", "rank_all_42": 7, "pct_rank_loss": 85.7, "rank_postwar": 1, "rank_senate_42": 12}, {"year": 2014, "congress": 114, "leader": "奥巴马", "party_id": "US_DEM", "seat_change": -13, "chamber_total": 435, "pct_change": -2.99, "senate_change": -9, "note": "共和党大夺参院 9 席掌控国会两院", "source_id": "ucsb_app_midterm", "rank_all_42": 30, "pct_rank_loss": 31.0, "rank_postwar": 14, "rank_senate_42": 3}, {"year": 2018, "congress": 116, "leader": "特朗普", "party_id": "US_GOP", "seat_change": -41, "chamber_total": 435, "pct_change": -9.43, "senate_change": 2, "note": "高学历大都市郊区大规模翻蓝，众院易手", "source_id": "ucsb_app_midterm", "rank_all_42": 19, "pct_rank_loss": 57.1, "rank_postwar": 8, "rank_senate_42": 31}, {"year": 2022, "congress": 118, "leader": "拜登", "party_id": "US_DEM", "seat_change": -9, "chamber_total": 435, "pct_change": -2.07, "senate_change": 1, "note": "Dobbs 堕胎判例对冲通胀，近百年罕见小失分", "source_id": "ucsb_app_midterm", "rank_all_42": 32, "pct_rank_loss": 23.8, "rank_postwar": 16, "rank_senate_42": 29}, {"year": 2026, "congress": 120, "leader": "特朗普", "party_id": "US_GOP", "seat_change": -47, "chamber_total": 435, "pct_change": -10.8, "senate_change": -9, "note": "按上届当选口径共 220→173（-47，路州 2 席决选待定；按选前在任 218→173 为 -45）；参院 -9 追平 1958 后最大执政党参院失分", "source_id": "ballotpedia_2026", "rank_all_42": 15, "pct_rank_loss": 64.3, "rank_postwar": 6, "rank_senate_42": 3}]}</script>
+<script>
+(() => {
+  const DATA = JSON.parse(document.getElementById("atlas-data").textContent);
+  const tip = document.getElementById("tip");
+  let selectedEraId = null;
+  let pendChamber = "house";
+  let midMode = "pct";
+  let activeShiftId = null;
+
+  function showTip(ev, htmlStr) {
+    tip.innerHTML = htmlStr;
+    tip.style.display = "block";
+    const x = Math.min(window.innerWidth - 325, ev.clientX + 14);
+    const y = Math.min(window.innerHeight - 140, ev.clientY + 14);
+    tip.style.left = Math.max(8, x) + "px";
+    tip.style.top = Math.max(8, y) + "px";
+  }
+  function hideTip() { tip.style.display = "none"; }
+
+  // Theme toggle & collapse
+  document.getElementById("themeBtn").onclick = () => {
+    const cur = document.documentElement.getAttribute("data-theme");
+    document.documentElement.setAttribute("data-theme", cur === "dark" ? "light" : "dark");
+  };
+  let allCollapsed = false;
+  document.getElementById("toggleAllBtn").onclick = () => {
+    allCollapsed = !allCollapsed;
+    document.querySelectorAll("section.panel").forEach(s => s.classList.toggle("collapsed", allCollapsed));
+  };
+  document.querySelectorAll(".panel-head").forEach(h => {
+    h.onclick = () => h.parentElement.classList.toggle("collapsed");
+  });
+
+  // 1. Party Systems True-Year Proportional Track (1792-2026)
+  const eraColors = ["#0f766e","#0284c7","#b91c1c","#d97706","#2563eb","#7c3aed","#db2777"];
+  const minY = 1792, maxY = 2026, spanY = maxY - minY;
+  const eraTrack = document.getElementById("eraTrack");
+  const eraDetail = document.getElementById("eraDetail");
+
+  function renderEraDetail(era) {
+    if (!era) {
+      eraDetail.innerHTML = "<b>提示</b>：点击上方任意时代色块查看其核心对立、锚点与学界共识状态，并在下方钟摆图中高亮对应届次。1824–1828 与 1854–1856 两段留白如实反映历史政党重组空档。";
+      return;
+    }
+    eraDetail.innerHTML = `
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:4px">
+        <b>${era.name}（${era.span}）</b>
+        <span class="badge ${era.consensus_status !== 'consensus' ? 'warn' : ''}">${era.consensus_note}</span>
+      </div>
+      <div><b>核心对立</b>：${era.cleavage}</div>
+      <div style="margin-top:4px;color:var(--muted)"><b>锚点</b>：${era.anchors.join(" · ")}</div>
+    `;
+  }
+
+  DATA.eras.forEach((era, i) => {
+    const el = document.createElement("div");
+    const leftPct = ((era.start - minY) / spanY) * 100;
+    const widthPct = ((era.end - era.start) / spanY) * 100;
+    el.className = "era-seg" + (era.consensus_status !== "consensus" ? " debated" : "");
+    el.style.left = leftPct.toFixed(2) + "%";
+    el.style.width = Math.max(widthPct, 2.2).toFixed(2) + "%";
+    el.style.backgroundColor = eraColors[i % eraColors.length];
+    el.innerHTML = `<b>${era.order}</b><span style="font-size:10px;opacity:.92">${era.start}</span>`;
+    el.title = `${era.name} (${era.span})`;
+    el.onclick = () => {
+      selectedEraId = (selectedEraId === era.id) ? null : era.id;
+      document.querySelectorAll(".era-seg").forEach(x => x.classList.remove("selected"));
+      if (selectedEraId) el.classList.add("selected");
+      renderEraDetail(selectedEraId ? era : null);
+      renderPendulum();
+    };
+    eraTrack.appendChild(el);
+  });
+  renderEraDetail(DATA.eras[5]);
+
+  // 2. True-Year-Scale Biennial Congress Pendulum (1932-2026)
+  function renderPendulum() {
+    const svg = document.getElementById("pendulumSvg");
+    const W = 1040, H = 270, padL = 46, padR = 18, padT = 36, padB = 34;
+    const rows = DATA.biennial;
+    const y0 = 1932, y1 = 2026;
+    const xScale = yr => padL + ((yr - y0) / (y1 - y0)) * (W - padL - padR);
+    const barW = ((W - padL - padR) / rows.length) * 0.72;
+    const plotH = H - padT - padB;
+    const selEra = DATA.eras.find(e => e.id === selectedEraId);
+
+    let out = "";
+    // Y gridlines (0%, 50%, 60%, 67%, 100%)
+    const marks = pendChamber === "house"
+      ? [[0.5, "50% (218 过半)", "#64748b"], [290/435, "66.7% (290 推翻否决)", "#d97706"]]
+      : [[0.5, "50 票", "#64748b"], [0.6, "60 票阻挠议事红线", "#dc2626"], [0.67, "67 票推翻否决", "#d97706"]];
+
+    marks.forEach(([frac, lbl, col]) => {
+      const yy = padT + plotH * (1 - frac);
+      out += `<line x1="${padL}" y1="${yy}" x2="${W-padR}" y2="${yy}" stroke="${col}" stroke-dasharray="4 3" stroke-width="1.1" opacity="0.8"/>`;
+      out += `<text x="${W-padR-2}" y="${yy-3}" text-anchor="end" font-size="10" fill="${col}">${lbl}</text>`;
+    });
+
+    rows.forEach((r, idx) => {
+      const cx = xScale(r.year);
+      const tot = pendChamber === "house" ? r.h_total : r.s_total;
+      const dem = pendChamber === "house" ? r.h_dem : r.s_dem;
+      const gop = pendChamber === "house" ? r.h_gop : r.s_gop;
+      const demFrac = tot ? dem / tot : 0;
+      const gopFrac = tot ? gop / tot : 0;
+      const dim = selEra && (r.year < selEra.start || r.year > selEra.end) ? 0.25 : 1.0;
+
+      // Top presidential party ribbon
+      const presCol = r.pres_party === "US_DEM" ? "#2563eb" : "#dc2626";
+      out += `<rect x="${cx - barW/2}" y="10" width="${barW}" height="9" rx="2" fill="${presCol}" opacity="${dim}"/>`;
+      if (r.status === "divided") {
+        out += `<circle cx="${cx}" cy="26" r="2.3" fill="#94a3b8" opacity="${dim}"/>`;
+      }
+
+      const demH = plotH * demFrac;
+      const gopH = plotH * gopFrac;
+      // Stacked from bottom: DEM (blue) at bottom, GOP (red) on top
+      const demY = padT + plotH - demH;
+      const gopY = padT;
+      out += `<g class="p-bar" data-idx="${idx}" style="cursor:pointer" opacity="${dim}">
+        <rect x="${cx - barW/2}" y="${demY}" width="${barW}" height="${demH}" fill="#2563eb" opacity="0.85"/>
+        <rect x="${cx - barW/2}" y="${gopY}" width="${barW}" height="${gopH}" fill="#dc2626" opacity="0.82"/>
+        <rect x="${cx - barW/2}" y="${padT}" width="${barW}" height="${plotH}" fill="transparent"/>
+      </g>`;
+
+      if (r.year % 10 === 0 || r.year === 1932 || r.year === 2026) {
+        out += `<text x="${cx}" y="${H - 12}" text-anchor="middle" font-size="10.5" fill="var(--muted)">${r.year}</text>`;
+      }
+    });
+
+    out += `<text x="6" y="18" font-size="10" fill="var(--muted)">总统党</text>`;
+    out += `<text x="6" y="29" font-size="9.5" fill="var(--muted)">●分立</text>`;
+    out += `<text x="6" y="${padT+12}" font-size="10" fill="#dc2626">共和</text>`;
+    out += `<text x="6" y="${padT+plotH-4}" font-size="10" fill="#2563eb">民主</text>`;
+    svg.innerHTML = out;
+
+    svg.querySelectorAll(".p-bar").forEach(g => {
+      const r = rows[+g.dataset.idx];
+      g.onmousemove = ev => showTip(ev, `
+        <b>${r.year} · ${r.term}</b>（${r.status_zh}）<br/>
+        总统：${r.head}（${r.pres_party === 'US_DEM' ? '民主党' : '共和党'}）<br/>
+        众议院：民 <b>${r.h_dem}</b> : 共 <b>${r.h_gop}</b>${r.h_other ? ` (+${r.h_other})` : ''} / ${r.h_total}<br/>
+        参议院：民党团 <b>${r.s_dem}</b> : 共 <b>${r.s_gop}</b> / ${r.s_total}<br/>
+        <span style="color:#93c5fd">${r.margin}</span> · ${r.note}
+      `);
+      g.onmouseleave = hideTip;
+    });
+  }
+
+  document.getElementById("btnPendHouse").onclick = function() {
+    pendChamber = "house";
+    this.classList.add("active");
+    document.getElementById("btnPendSenate").classList.remove("active");
+    renderPendulum();
+  };
+  document.getElementById("btnPendSenate").onclick = function() {
+    pendChamber = "senate";
+    this.classList.add("active");
+    document.getElementById("btnPendHouse").classList.remove("active");
+    renderPendulum();
+  };
+  renderPendulum();
+
+  // 3. Full 42-Midterm Swing Chart (1862-2026)
+  function renderMidterms() {
+    const svg = document.getElementById("midtermSvg");
+    const W = 1040, H = 265, padL = 52, padR = 16, padT = 22, padB = 34;
+    const rows = DATA.midterms;
+    const vals = rows.map(r => midMode === "pct" ? r.pct_change : (midMode === "raw" ? r.seat_change : r.senate_change));
+    const maxV = Math.max(12, ...vals);
+    const minV = Math.min(-15, ...vals);
+    const zeroY = padT + (maxV / (maxV - minV)) * (H - padT - padB);
+    const yScale = v => zeroY - (v / (maxV - minV)) * (H - padT - padB);
+    const step = (W - padL - padR) / rows.length;
+    const bw = step * 0.72;
+
+    let out = `<line x1="${padL}" y1="${zeroY}" x2="${W-padR}" y2="${zeroY}" stroke="var(--fg)" stroke-width="1.2" opacity="0.6"/>`;
+    const ticks = midMode === "pct" ? [10, 0, -10, -20, -30] : (midMode === "raw" ? [20, 0, -40, -80, -120] : [10, 5, 0, -5, -10, -15]);
+    ticks.forEach(t => {
+      if (t > maxV || t < minV) return;
+      const yy = yScale(t);
+      out += `<line x1="${padL}" y1="${yy}" x2="${W-padR}" y2="${yy}" stroke="var(--border)" stroke-dasharray="3 3"/>`;
+      out += `<text x="${padL-6}" y="${yy+4}" text-anchor="end" font-size="10" fill="var(--muted)">${midMode==='pct' ? t+'%' : t}</text>`;
+    });
+
+    rows.forEach((r, i) => {
+      const v = vals[i];
+      const x = padL + i * step + (step - bw) / 2;
+      const yTop = v >= 0 ? yScale(v) : zeroY;
+      const h = Math.max(2, Math.abs(yScale(v) - zeroY));
+      const is2026 = r.year === 2026;
+      const fill = is2026 ? "#f59e0b" : (v >= 0 ? "#059669" : (r.party_id === "US_DEM" ? "#2563eb" : "#dc2626"));
+      out += `<g class="m-bar" data-idx="${i}" style="cursor:pointer">
+        <rect x="${x}" y="${yTop}" width="${bw}" height="${h}" rx="2" fill="${fill}" opacity="${is2026 ? 1 : 0.85}" stroke="${is2026 ? '#0f172a' : 'none'}" stroke-width="1.5"/>
+        <rect x="${x}" y="${padT}" width="${bw}" height="${H-padT-padB}" fill="transparent"/>
+      </g>`;
+      if (i % 4 === 0 || is2026) {
+        out += `<text x="${x+bw/2}" y="${H-12}" text-anchor="middle" font-size="10" font-weight="${is2026?'800':'400'}" fill="${is2026?'var(--amber)':'var(--muted)'}">${r.year}</text>`;
+      }
+      if (is2026 || r.year === 1894 || r.year === 1938 || r.year === 2010 || (midMode === "sen" && r.year === 1958)) {
+        const lbl = midMode === "pct" ? `${v.toFixed(1)}%` : `${v>0?'+':''}${v}`;
+        out += `<text x="${x+bw/2}" y="${v<0 ? yTop+h+11 : yTop-4}" text-anchor="middle" font-size="9.5" font-weight="700" fill="${is2026?'var(--amber)':'var(--fg)'}">${lbl}</text>`;
+      }
+    });
+    svg.innerHTML = out;
+    svg.querySelectorAll(".m-bar").forEach(g => {
+      const r = rows[+g.dataset.idx];
+      g.onmousemove = ev => showTip(ev, `
+        <b>${r.year} 中期选举（第 ${r.congress} 届国会）</b><br/>
+        执政总统：${r.leader}（${r.party_id === 'US_DEM' ? '民主党' : '共和党'}）<br/>
+        众院变动：<b>${r.seat_change>0?'+':''}${r.seat_change}</b> / ${r.chamber_total} 席（<b>${r.pct_change>0?'+':''}${r.pct_change.toFixed(1)}%</b>）<br/>
+        全量 42 次排名：<b>#${r.rank_all_42}</b>${r.rank_postwar ? ` ｜ 战后 21 次排名：<b>#${r.rank_postwar}</b>` : ''}<br/>
+        参院变动：<b>${r.senate_change>0?'+':''}${r.senate_change}</b>（42 次排名 #${r.rank_senate_42}）<br/>
+        <span style="color:#cbd5e1">${r.note}</span>
+      `);
+      g.onmouseleave = hideTip;
+    });
+  }
+
+  [["btnMidPct","pct"],["btnMidRaw","raw"],["btnMidSen","sen"]].forEach(([id, mode]) => {
+    document.getElementById(id).onclick = function() {
+      midMode = mode;
+      ["btnMidPct","btnMidRaw","btnMidSen"].forEach(k => document.getElementById(k).classList.remove("active"));
+      this.classList.add("active");
+      renderMidterms();
+    };
+  });
+  renderMidterms();
+
+  // 4. 7 Voter Realignment Lines Slopegraph / Multi-Series Trend Chart
+  const shiftLegend = document.getElementById("shiftLegend");
+  DATA.shifts.forEach(sh => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "legend-btn";
+    b.dataset.id = sh.id;
+    b.innerHTML = `<span class="dot" style="background:${sh.color}"></span>${sh.group}（${sh.direction}）`;
+    b.onclick = () => {
+      activeShiftId = (activeShiftId === sh.id) ? null : sh.id;
+      document.querySelectorAll(".legend-btn").forEach(x => x.classList.toggle("dim", activeShiftId && x.dataset.id !== activeShiftId));
+      renderShifts();
+    };
+    shiftLegend.appendChild(b);
+  });
+
+  function renderShifts() {
+    const svg = document.getElementById("shiftSvg");
+    const W = 1040, H = 285, padL = 48, padR = 135, padT = 22, padB = 34;
+    const minYr = 1930, maxYr = 2026;
+    const xS = yr => padL + ((yr - minYr) / (maxYr - minYr)) * (W - padL - padR);
+    const yS = v => padT + ((100 - v) / 100) * (H - padT - padB);
+
+    let out = "";
+    [0, 25, 50, 75, 100].forEach(v => {
+      const yy = yS(v);
+      out += `<line x1="${padL}" y1="${yy}" x2="${W-padR}" y2="${yy}" stroke="${v===50?'#64748b':'var(--border)'}" stroke-dasharray="${v===50?'5 3':'2 3'}"/>`;
+      out += `<text x="${padL-7}" y="${yy+4}" text-anchor="end" font-size="10" fill="var(--muted)">${v}%</text>`;
+    });
+    [1932, 1948, 1964, 1980, 1996, 2012, 2024].forEach(yr => {
+      const xx = xS(yr);
+      out += `<line x1="${xx}" y1="${padT}" x2="${xx}" y2="${H-padB}" stroke="var(--border)" opacity="0.45"/>`;
+      out += `<text x="${xx}" y="${H-12}" text-anchor="middle" font-size="10.5" fill="var(--muted)">${yr}</text>`;
+    });
+    out += `<text x="${padL+6}" y="${yS(50)-5}" font-size="10" fill="var(--muted)">50% 民主党倾向分界线（上方偏蓝 / 下方偏红）</text>`;
+
+    DATA.shifts.forEach((sh, si) => {
+      const op = activeShiftId ? (activeShiftId === sh.id ? 1 : 0.14) : 0.88;
+      const sw = activeShiftId === sh.id ? 3.2 : 2.1;
+      const pts = sh.points.map(p => `${xS(p.year).toFixed(1)},${yS(p.val).toFixed(1)}`).join(" ");
+      out += `<polyline points="${pts}" fill="none" stroke="${sh.color}" stroke-width="${sw}" opacity="${op}"/>`;
+      sh.points.forEach((p, pi) => {
+        out += `<circle class="s-pt" data-si="${si}" data-pi="${pi}" cx="${xS(p.year)}" cy="${yS(p.val)}" r="${activeShiftId===sh.id?5:3.8}" fill="${sh.color}" stroke="var(--card)" stroke-width="1.3" opacity="${op}" style="cursor:pointer"/>`;
+      });
+      const last = sh.points[sh.points.length - 1];
+      const lblY = yS(last.val) + (sh.id === "shift-college-vs-latino" ? -5 : (sh.id === "shift-gender-gap" ? 6 : 3));
+      out += `<text x="${W-padR+8}" y="${lblY}" font-size="10.5" font-weight="700" fill="${sh.color}" opacity="${op}">${sh.group.split('（')[0]} ${last.val}%</text>`;
+    });
+    svg.innerHTML = out;
+    svg.querySelectorAll(".s-pt").forEach(el => {
+      const sh = DATA.shifts[+el.dataset.si];
+      const p = sh.points[+el.dataset.pi];
+      el.onmousemove = ev => showTip(ev, `
+        <b>${sh.group}</b>（${p.year}）<br/>
+        民主党支持率估测：<b>${p.val}%</b><br/>
+        节点：${p.note}<br/>
+        <span style="color:#cbd5e1">${sh.summary}</span>
+      `);
+      el.onmouseleave = hideTip;
+    });
+  }
+  renderShifts();
+
+  // 5. Data-Driven 11-Faction Genealogy Sankey Flow SVG
+  function renderSankey() {
+    const svg = document.getElementById("sankeySvg");
+    const roots = DATA.factions.roots;
+    const facs = DATA.factions.factions;
+    const W = 1040, H = 430;
+    const leftX = 16, leftW = 248, rightX = 720, rightW = 304;
+    const rStep = (H - 36) / roots.length;
+    const fStep = (H - 36) / facs.length;
+    const rootPos = {};
+    const facPos = {};
+    roots.forEach((r, i) => { rootPos[r.id] = { x: leftX, y: 18 + i * rStep, h: rStep - 7, data: r }; });
+    facs.forEach((f, i) => { facPos[f.id] = { x: rightX, y: 18 + i * fStep, h: fStep - 7, data: f }; });
+
+    let paths = "";
+    facs.forEach(f => {
+      const fp = facPos[f.id];
+      const col = f.party_id === "US_GOP" ? "#dc2626" : "#2563eb";
+      f.parents.forEach(p => {
+        const rp = rootPos[p.from_id];
+        if (!rp) return;
+        const x1 = rp.x + leftW, y1 = rp.y + rp.h / 2;
+        const x2 = fp.x, y2 = fp.y + fp.h / 2;
+        const mx = (x1 + x2) / 2;
+        const sw = Math.max(1.8, (p.weight || 2) * 2.2);
+        paths += `<path class="sk-edge" data-from="${p.from_id}" data-to="${f.id}" d="M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}" fill="none" stroke="${col}" stroke-width="${sw}" opacity="0.34"/>`;
+      });
+    });
+
+    let nodes = "";
+    roots.forEach(r => {
+      const p = rootPos[r.id];
+      const bcol = r.bloc === "GOP" ? "#dc2626" : (r.bloc === "DEM" ? "#2563eb" : "#64748b");
+      nodes += `<g class="sk-node" data-id="${r.id}" data-side="left" style="cursor:pointer">
+        <rect x="${p.x}" y="${p.y}" width="${leftW}" height="${p.h}" rx="6" fill="var(--card-alt)" stroke="${bcol}" stroke-width="1.3"/>
+        <text x="${p.x+9}" y="${p.y+p.h/2+4}" font-size="11" font-weight="600" fill="var(--fg)">${r.name} <tspan fill="var(--muted)" font-weight="400">(${r.era})</tspan></text>
+      </g>`;
+    });
+    facs.forEach((f, idx) => {
+      const p = facPos[f.id];
+      const bcol = f.party_id === "US_GOP" ? "#dc2626" : "#2563eb";
+      const bg = f.party_id === "US_GOP" ? "var(--gop-soft)" : "var(--dem-soft)";
+      nodes += `<g class="sk-node" data-id="${f.id}" data-side="right" data-idx="${idx}" style="cursor:pointer">
+        <rect x="${p.x}" y="${p.y}" width="${rightW}" height="${p.h}" rx="6" fill="${bg}" stroke="${bcol}" stroke-width="1.4"/>
+        <text x="${p.x+10}" y="${p.y+p.h/2+4}" font-size="11.5" font-weight="700" fill="var(--fg)">${f.name}</text>
+      </g>`;
+    });
+
+    svg.innerHTML = `
+      <text x="${leftX}" y="12" font-size="11" font-weight="700" fill="var(--muted)">历史前身源流（1900–2016）</text>
+      <text x="${rightX}" y="12" font-size="11" font-weight="700" fill="var(--muted)">当代两党 11 支派系（全覆盖）</text>
+      ${paths}${nodes}
+    `;
+
+    svg.querySelectorAll(".sk-node").forEach(n => {
+      n.onmouseenter = ev => {
+        const id = n.dataset.id;
+        svg.querySelectorAll(".sk-edge").forEach(e => {
+          const hit = e.dataset.from === id || e.dataset.to === id;
+          e.setAttribute("opacity", hit ? "0.9" : "0.08");
+        });
+        if (n.dataset.side === "right") {
+          const f = facs[+n.dataset.idx];
+          showTip(ev, `<b>${f.name}</b><br/>金主：${f.donors}<br/>底盘：${f.base}<br/>张力：${f.tension}`);
+        }
+      };
+      n.onmousemove = ev => {
+        if (n.dataset.side === "right") {
+          const f = facs[+n.dataset.idx];
+          showTip(ev, `<b>${f.name}</b><br/>金主：${f.donors}<br/>底盘：${f.base}<br/>张力：${f.tension}`);
+        }
+      };
+      n.onmouseleave = () => {
+        svg.querySelectorAll(".sk-edge").forEach(e => e.setAttribute("opacity", "0.34"));
+        hideTip();
+      };
+    });
+  }
+  renderSankey();
+
+  // 6. L4 2026 Slice Cards & Tables (100% Data-Driven)
+  const m26 = DATA.country.midterm_2026_summary;
+  const r26 = DATA.midterms.find(x => x.year === 2026);
+  document.getElementById("l4Kpis").innerHTML = `
+    <div class="kpi">
+      <div class="label">2026 众议院（120 届 · 跨过 218 线）</div>
+      <div class="val" style="color:var(--dem)">民 ${m26.house_dem} : 共 ${m26.house_gop} <span style="font-size:13px;color:var(--amber)">+${m26.house_pending}待决</span></div>
+      <div class="desc">当选口径共 ${m26.house_gop_change_elected_basis} 席（42 次全量 #${r26.rank_all_42} / 战后 #${r26.rank_postwar}）；待决为路州 LA-05/06</div>
+    </div>
+    <div class="kpi">
+      <div class="label">2026 参议院（未过 60 票阻挠议事线）</div>
+      <div class="val" style="color:var(--dem)">民党团 ${m26.senate_dem_caucus} : 共 ${m26.senate_gop}</div>
+      <div class="desc">共和党净失 <b>-${m26.senate_dem_gain} 席</b>（1862 来并列 #${r26.rank_senate_42}，1958 后最大执政党参院失分）</div>
+    </div>
+    <div class="kpi">
+      <div class="label">FY2026 联邦实际决算（CBO / MTS）</div>
+      <div class="val" style="color:var(--gop)">赤字 $1.993T（6.2% GDP）</div>
+      <div class="desc">总支出 $7.396T｜净利息破 $1.0T（FY2024 起超国防）｜公众债触及 100% GDP</div>
+    </div>
+  `;
+
+  document.getElementById("senFlipTbl").innerHTML =
+    "<thead><tr><th>州</th><th>原属</th><th>当选人</th><th>看点</th></tr></thead><tbody>" +
+    m26.senate_flips.map(f => `<tr><td><b>${f.state}</b></td><td>${f.incumbent}</td><td><b>${f.winner}</b></td><td>${f.note}</td></tr>`).join("") +
+    `<tr><td colspan="4" style="color:var(--muted)"><b>焦点守住</b>：${m26.senate_notable_hold}</td></tr></tbody>`;
+
+  const ba = DATA.country.budget_actuals;
+  document.getElementById("budgetTbl").innerHTML =
+    "<thead><tr><th>财年</th><th>总支出</th><th>总收入</th><th>实际赤字</th><th>净利息 vs 国防</th></tr></thead><tbody>" +
+    ba.years.map(y => `<tr><td><b>${y.fy}</b></td><td>$${y.outlays_t.toFixed(3)}T</td><td>$${y.revenues_t.toFixed(2)}T</td><td><b>$${y.deficit_t.toFixed(3)}T</b> (${y.deficit_gdp_pct}%)</td><td>$${y.net_interest_b}B vs ~$${y.defense_b}B</td></tr>`).join("") +
+    "</tbody>";
+  document.getElementById("budgetNote").textContent = ba.note + " 2025–2026 同步爆发德州/加州第 50 号提案中期重划选区大战与 OT2025 六大最高法院判例（详见第 6 章）。";
+})();
+</script>
+</body>
+</html>
